@@ -452,10 +452,129 @@
                 grid-template-columns: 1fr;
             }
         }
+
+        /* ---------- TOPNAV (from (1).html) ---------- */
+        .topnav {
+            background: var(--navy-deep);
+            color: #e9e2d2;
+            font-family: 'Cinzel', serif;
+            font-size: 12.5px;
+            letter-spacing: .08em;
+            border-bottom: 1px solid rgba(199, 155, 63, 0.35);
+        }
+        .topnav .wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 20px;
+            padding: 12px 32px;
+        }
+        .topnav a {
+            color: #e9e2d2;
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+        }
+        .topnav a:hover {
+            border-bottom-color: var(--gold-bright);
+            color: var(--gold-bright);
+        }
+
+        /* ---------- IDENTITY CARD & HIGHLIGHTS (Sections 1-3) ---------- */
+        .identity {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            border: 1px solid var(--rule);
+            background: var(--parchment-deep);
+            margin: 18px 0 0;
+        }
+        .identity div {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--rule);
+            border-right: 1px solid var(--rule);
+        }
+        .identity div:nth-child(2n) {
+            border-right: 0;
+        }
+        .identity div:nth-last-child(-n+2) {
+            border-bottom: 0;
+        }
+        .identity dt {
+            font-family: 'Cinzel', serif;
+            font-size: 11px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin: 0 0 4px;
+            font-weight: 600;
+        }
+        .identity dd {
+            margin: 0;
+            font-size: 16.5px;
+            line-height: 1.5;
+            color: var(--ink);
+        }
+        .highlight {
+            background: var(--parchment-deep);
+            border-left: 4px solid var(--burgundy);
+            padding: 16px 22px;
+            margin: 22px 0;
+            color: var(--ink-soft);
+        }
+        .highlight p:last-child {
+            margin-bottom: 0;
+        }
+        .timeline {
+            list-style: none;
+            margin: 18px 0 0;
+            padding: 0 0 0 22px;
+            border-left: 2px solid var(--gold);
+        }
+        .timeline li {
+            position: relative;
+            margin: 0 0 14px;
+            padding-left: 8px;
+            color: var(--ink-soft);
+        }
+        .timeline li::before {
+            content: "";
+            position: absolute;
+            left: -29px;
+            top: 9px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--parchment);
+            border: 2px solid var(--burgundy);
+        }
+        .timeline .d {
+            font-weight: 600;
+            color: var(--navy);
+        }
+        @media (max-width:640px) {
+            .topnav .wrap { padding: 12px 20px; }
+            .identity { grid-template-columns: 1fr; }
+            .identity div { border-right: 0; }
+            .identity div:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
+            .identity div:last-child { border-bottom: 0; }
+        }
+
     </style>
 </head>
 
 <body>
+
+<nav class="topnav" aria-label="Navigation principale">
+  <div class="wrap">
+    <a href="genealogie-duchastel.html">← Site Duchastel</a>
+    <a href="Alexandre-Louis-Francois_Duchastel_1784-1863.html">Père (Alexandre-Louis-François)</a>
+    <a href="Leon-Alexandre_Duchastel-de-Montrouge_1905-1962.html">Fils / Lignée (Léon-Alexandre)</a>
+    <a href="#fiche">Fiche</a>
+    <a href="#biographie">Biographie</a>
+    <a href="#mandats">Mandats</a>
+    <a href="#residences">Résidences</a>
+    <a href="#descendance">Descendance</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
 
     <header class="hero">
         <div class="seal" aria-hidden="true">
@@ -476,6 +595,61 @@
     </header>
 
     <main>
+        <!-- ===================== SECTIONS 1, 2, 3 (depuis (1).html) ===================== -->
+        <section id="fiche">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="eyebrow">Section 1 · Fiche d’identité</span>
+                    <h2>Fiche d’identité</h2>
+                </div>
+                <div class="lede-block">
+                    <p>Jean-Baptiste Jules Duchastel de Montrouge naît le 19 juillet 1823 à Reims, fils d'Alexandre-Louis-François Duchastel de Montrouge (1784–1863) et de Sophie Le Goix de Montoury (1790–1860). Propriétaire du château de Monthoury, maire et officier d'état civil de Montron (Aisne) pendant quinze ans, il s'éteint le 4 janvier 1889 à Paris (17<sup>e</sup> arr.) à l'âge de 65 ans.</p>
+                </div>
+                <dl class="identity">
+                    <div><dt>Naissance</dt><dd>19 juillet 1823, Reims (Marne)</dd></div>
+                    <div><dt>Décès</dt><dd>4 janvier 1889 (à 65 ans), Paris (17<sup>e</sup> arr., 41 rue de Prony)</dd></div>
+                    <div><dt>Parents</dt><dd>Alexandre-Louis-François Duchastel de Montrouge (1784–1863)<br>Sophie Le Goix de Montoury (1790–1860)</dd></div>
+                    <div><dt>Mandats publics</dt><dd>Maire de Montron (Aisne) de juillet 1855 à décembre 1870 ; conseiller d'arrondissement de Neuilly-Saint-Front / Montron (1861–1873)</dd></div>
+                    <div><dt>Unions</dt><dd>1. Julia Sylvia Félicie Pelerin (1830–1859), mariés le 19 mai 1845 à New York<br>2. Berthe Eugénie Follias (1841–1921), mariés en mars 1861 à Paris</dd></div>
+                    <div><dt>Résidences</dt><dd>Château de Monthoury (Montron / Macogny, Aisne) ; 107, rue du Faubourg Saint-Honoré (Paris) ; 41, rue de Prony (Paris)</dd></div>
+                    <div><dt>Patronyme</dt><dd>Autorisé par jugement du Tribunal civil de la Seine du 22 avril 1880 à ajouter officiellement « de Montrouge » pour lui et ses cinq enfants</dd></div>
+                </dl>
+            </div>
+        </section>
+
+        <section id="biographie-synthese">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="eyebrow">Section 2 · Biographie</span>
+                    <h2>Biographie, voyage aux États-Unis et rectification patronymique</h2>
+                </div>
+                <div class="lede-block">
+                    <p>Jean-Baptiste Jules voit le jour à Reims au 9 rue de Vesle. Dans les années 1840, il entreprend un voyage outre-Atlantique et séjourne à New York, où il épouse le 19 mai 1845 Julia Sylvia Félicie Pelerin. De retour en France, il gère ses domaines fonciers dans l'Aisne et s'établit durablement au château de Monthoury.</p>
+                    <div class="highlight">
+                        <p><strong>La rectification patronymique (1880–1881).</strong> Par jugement du Tribunal civil de première instance de la Seine en date du 22 avril 1880, Jean-Baptiste Jules et ses cinq enfants sont officiellement autorisés à ajouter à leur nom patronymique la particule et terre de <em>de Montrouge</em>, mention transcrite en marge de l'état civil à Château-Thierry en janvier 1881.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="mandats-synthese">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="eyebrow">Section 3 · Mandats</span>
+                    <h2>Vie publique et mandats municipaux</h2>
+                </div>
+                <div class="lede-block">
+                    <p>Implanté dans l'Aisne, il s'investit activement dans la vie civique locale :</p>
+                    <ul class="timeline">
+                        <li><span class="d">Mars 1848</span> — Diffusion d’une circulaire électorale depuis Monthoury pour présenter ses engagements libéraux et fonciers.</li>
+                        <li><span class="d">Juillet 1855 – Décembre 1870</span> — Maire et officier d'état civil de la commune de Montron (Aisne) de manière ininterrompue durant plus de quinze ans.</li>
+                        <li><span class="d">1861 – 1873</span> — Conseiller général / d’arrondissement représentant le canton de Neuilly-Saint-Front.</li>
+                        <li><span class="d">1873 &amp; 1881</span> — Appelé à siéger comme grand juré aux Assises de l'Aisne à Laon.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
         <nav style="text-align:center; padding:15px; background:var(--parchment-deep); border-bottom:1px solid var(--rule); font-family:'Cinzel', serif; font-size:12px; letter-spacing:0.1em;">
             <a href="../index.html" style="margin:0 15px; text-decoration:none; font-weight:600; color:var(--ink-soft);">Accueil</a> |
             <a href="genealogie_duchastel.html" style="margin:0 15px; text-decoration:none; font-weight:600; color:var(--navy);">Généalogie Duchastel</a> |
