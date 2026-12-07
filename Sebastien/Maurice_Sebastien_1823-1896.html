@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maurice Sébastien, Agnolien (1823–1896)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e7; --paper:#fffdf8; --ink:#2a2420; --muted:#6d6257;
+    --accent:#7a1f2b; --accent-2:#b08d4f; --line:#e3d9c6; --navy:#1f2c44;
+    --hl:#f3ead7;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.7}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:hover{color:var(--navy)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  /* Barre de navigation supérieure */
+  .topnav{background:var(--navy);color:#e9e2d2;font-size:14px}
+  .topnav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 20px}
+  .topnav a{color:#e9e2d2;text-decoration:none;border-bottom:1px solid transparent}
+  .topnav a:hover{border-bottom-color:var(--accent-2);color:#fff}
+
+  /* En-tête héroïque */
+  .hero{background:linear-gradient(160deg,#1f2c44 0%,#2d1a22 100%);color:#f4ecda;padding:64px 0 56px;text-align:center;border-bottom:4px solid var(--accent-2)}
+  .hero .gen{letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--accent-2);margin:0 0 14px}
+  .hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 10px}
+  .hero .dates{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,3.5vw,30px);color:var(--accent-2);margin:0 0 14px}
+  .hero .sub{font-style:italic;color:#d8cdb4;margin:0}
+
+  main{padding:36px 0 60px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:30px 34px;margin:0 0 26px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1.2;margin:0 0 16px;color:var(--navy);display:flex;gap:14px;align-items:baseline}
+  h2 .num{font-size:20px;color:var(--accent-2);font-weight:700;min-width:30px}
+  h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;margin:26px 0 8px;color:var(--accent)}
+  p{margin:0 0 14px}
+
+  /* Fiche d'identité */
+  .identity{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 0}
+  .identity div{padding:12px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+  .identity div:nth-child(2n){border-right:0}
+  .identity div:nth-last-child(-n+2){border-bottom:0}
+  .identity dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+  .identity dd{margin:0;font-size:16px;line-height:1.45}
+
+  .highlight{background:var(--hl);border-left:4px solid var(--accent);padding:16px 20px;margin:18px 0;border-radius:0 6px 6px 0}
+  .highlight p:last-child{margin-bottom:0}
+  .note{font-size:14.5px;color:var(--muted)}
+
+  /* Arbre généalogique */
+  .tree{display:flex;flex-direction:column;align-items:center;gap:0;margin:22px 0 6px;font-size:15px}
+  .node{background:#fff;border:1.5px solid var(--navy);border-radius:6px;padding:10px 16px;text-align:center;min-width:230px;max-width:100%}
+  .node small{display:block;color:var(--muted);font-size:13px}
+  .node.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .node.main small{color:#cfc6b0}
+  .node.sp{border-style:dashed;border-color:var(--accent-2)}
+  .vline{width:2px;height:20px;background:var(--navy)}
+  .couple{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .couple .amp{color:var(--accent);font-size:22px}
+
+  /* Tableaux */
+  table{width:100%;border-collapse:collapse;font-size:15.5px;margin:10px 0 6px}
+  th{background:var(--navy);color:#f4ecda;text-align:left;font-weight:500;padding:10px 12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr.highlight-row td{background:var(--hl);font-weight:600}
+
+  /* Chronologie */
+  .timeline{list-style:none;margin:18px 0 0;padding:0 0 0 22px;border-left:2px solid var(--accent-2)}
+  .timeline li{position:relative;margin:0 0 16px;padding-left:6px}
+  .timeline li::before{content:"";position:absolute;left:-30px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+  .timeline .d{font-weight:600;color:var(--navy)}
+
+  /* Bouton d'archive */
+  .btn-link{
+    display:inline-block;background:var(--navy);color:#f4ecda;text-decoration:none;
+    padding:9px 16px;border-radius:4px;font-size:14.5px;margin-top:6px;
+    border:1px solid var(--navy)
+  }
+  .btn-link:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* Sources */
+  ul.src{padding-left:20px;margin:6px 0 14px;font-size:14.5px}
+  ul.src li{margin-bottom:5px;overflow-wrap:anywhere}
+  .srcgroup{margin-top:22px;padding-top:6px;border-top:1px dashed var(--line)}
+  .srcgroup h3{font-size:20px;margin-top:12px}
+
+  /* Pied de page */
+  footer{background:var(--navy);color:#cfc6b0;text-align:center;padding:26px 20px;font-size:14px}
+  footer a{color:#e9e2d2}
+
+  @media (max-width:700px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    h2{font-size:27px}
+    .identity{grid-template-columns:1fr}
+    .identity div{border-right:0}
+    .identity div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+    .identity div:last-child{border-bottom:0}
+    table,thead,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;padding:6px 4px;background:#fff}
+    td{border:0;padding:5px 10px;text-align:left!important}
+    td[data-l]::before{content:attr(data-l) " : ";font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  }
+  @media print{.topnav{display:none} body{background:#fff} section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="genealogiesebastien.html">← Arbre Sébastien / Bastien</a>
+    <a href="Maurice_Bastien_1855-1932.html">Maurice (fils)</a>
+    <a href="#fiche">Fiche</a>
+    <a href="#naissance">Origines &amp; famille</a>
+    <a href="#carriere">Chefferie &amp; artisanat</a>
+    <a href="#mariage">Mariage &amp; descendance</a>
+    <a href="#lignee">Lignée ancestrale</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="gen">Archives Familiales &bull; Généalogie Sébastien / Bastien</p>
+    <h1>Maurice Sébastien</h1>
+    <p class="dates">12 mars 1823 – 1896</p>
+    <p class="sub">Agnolien — Grand Chef de la Nation huronne-wendate (1883–1896), cultivateur et artisan de Jeune-Lorette</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="fiche">
+  <h2><span class="num">1</span>Fiche d’identité</h2>
+  <p>Maurice Sébastien naît le 12 mars 1823 à Saint-Ambroise-de-la-Jeune-Lorette (Loretteville), fils de Stanislas Koska Sébastien et d’Henriette Rodridet / Picard. Connu sous le nom d’<strong>Agnolien</strong>, il exerce comme cultivateur et artisan tout en perpétuant le petit atelier de fabrication de raquettes, de canots et de mocassins fondé en 1826 par son père. Il sert la communauté comme <strong>Grand Chef du conseil de la nation huronne-wendate de 1883 à 1896</strong>. Il épouse Marie Loubier et décède en 1896 à Saint-Ambroise-de-la-Jeune-Lorette, à l’âge de 73 ans.</p>
+  <dl class="identity">
+    <div><dt>Naissance</dt><dd>12 mars 1823, Saint-Ambroise-de-la-Jeune-Lorette (Loretteville)</dd></div>
+    <div><dt>Nom autochtone</dt><dd>Agnolien</dd></div>
+    <div><dt>Parents</dt><dd>Stanislas Koska Sébastien (1799–1845) &amp; Henriette Rodridet / Picard (1795–1879)</dd></div>
+    <div><dt>Conjointe</dt><dd>Marie Loubier (née 26 mars 1824, St-François-de-Beauce / Beauceville)</dd></div>
+    <div><dt>Activités</dt><dd>Cultivateur et artisan (raquettes, canots et mocassins)</dd></div>
+    <div><dt>Titre communautaire</dt><dd>Grand Chef du conseil de la nation huronne-wendate (1883–1896)</dd></div>
+    <div><dt>Descendance</dt><dd>Maurice Bastien (Sarenhes), Delphine, Claire, Antoine O., Narcisse</dd></div>
+    <div><dt>Décès</dt><dd>1896 à Saint-Ambroise-de-la-Jeune-Lorette (73 ans)</dd></div>
+  </dl>
+  <p style="margin-top:18px;margin-bottom:0">
+    <a class="btn-link" href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=sebastien&amp;oc=0&amp;p=maurice&amp;type=tree" target="_blank" rel="noopener noreferrer">Consulter la fiche de Maurice Sébastien sur Geneanet</a>
+  </p>
+</section>
+
+<!-- 2 -->
+<section id="naissance">
+  <h2><span class="num">2</span>Origines familiales et milieu de vie</h2>
+  <p>Maurice Sébastien voit le jour le <strong>12 mars 1823</strong> à Saint-Ambroise-de-la-Jeune-Lorette, au cœur de la tradition huronne-wendate de Jeune-Lorette (Wendake). Il est le fils de <strong>Stanislas Koska Sébastien</strong> (1799–1845) et d’<strong>Henriette Rodridet / Picard</strong> (1795–1879), mariés le 27 octobre 1818.</p>
+  <p>En <strong>1826</strong>, alors que Maurice n’a que trois ans, son père fonde un petit atelier de fabrication de raquettes, de canots et de mocassins. Maurice grandit dans cet univers artisanal et agricole qui fait vivre une grande partie des familles de Jeune-Lorette et de Saint-Ambroise-de-la-Jeune-Lorette tout au long du XIX<sup>e</sup> siècle.</p>
+
+  <div class="tree">
+    <div class="couple">
+      <div class="node">Stanislas Koska Sébastien<small>1799–1845 &bull; Fondateur d’atelier (1826)</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Henriette Rodridet / Picard<small>1795–1879</small></div>
+    </div>
+    <div class="vline"></div>
+    <div class="couple">
+      <div class="node main">Maurice Sébastien (Agnolien)<small>1823–1896 &bull; Grand Chef (1883–1896)</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Marie Loubier<small>née 26 mars 1824, Beauceville</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="carriere">
+  <h2><span class="num">3</span>Artisanat, agriculture et chefferie (1883–1896)</h2>
+  <p>À la fois <strong>cultivateur</strong> et <strong>artisan</strong>, Maurice Sébastien prend la relève de l’atelier familial de raquettes, de canots et de mocassins établi par son père, contribuant à maintenir vivante la production traditionnelle de Jeune-Lorette dans la seconde moitié du XIX<sup>e</sup> siècle.</p>
+
+  <ul class="timeline">
+    <li>
+      <span class="d">Continuité de l’atelier artisanal (dès le XIX<sup>e</sup> siècle)</span> — Héritier de l’atelier fondé en 1826 par Stanislas Koska Sébastien, Maurice Sébastien assure la poursuite de la fabrication de raquettes, canots et mocassins, qu’il transmet ensuite à son fils <strong>Maurice Bastien (Sarenhes)</strong>, lequel prend la direction de la principale manufacture familiale en 1878.
+    </li>
+    <li>
+      <span class="d">Grand Chef du conseil de la nation huronne (1883–1896)</span> — Pendant treize années, de 1883 à son décès en 1896, Maurice Sébastien (Agnolien) occupe la charge de <strong>Grand Chef</strong>, guidant la communauté à une époque où l’essor de l’industrie de la chaussure à Québec modifie les dynamiques économiques locales et stimule la transformation du cuir.
+    </li>
+  </ul>
+
+  <div class="highlight">
+    <p><strong>Première étape d’une longue tradition de gouvernance familiale.</strong> En exerçant la charge de Grand Chef de 1883 à 1896, Maurice Sébastien inaugure une continuité politique communautaire poursuivie par son fils <strong>Maurice Bastien (Sarenhes)</strong> (Grand Chef de 1909 à 1916) puis par son petit-fils <strong>Ludger Bastien (Sarenhes)</strong> (Grand Chef de 1929 à 1935).</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="mariage">
+  <h2><span class="num">4</span>Mariage et descendance</h2>
+  <p>Maurice Sébastien épouse <strong>Marie Loubier</strong> (née le 26 mars 1824 à Saint-François-de-Beauce / Beauceville). De leur union sont notamment issus cinq enfants recensés dans la généalogie familiale : Delphine, Claire, Maurice (Sarenhes), Antoine O. et Narcisse.</p>
+
+  <table>
+    <thead>
+      <tr><th>Enfant</th><th>Dates</th><th>Conjoint(e) &amp; repères</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Enfant">Delphine Sébastien</td>
+        <td data-l="Dates">née 15 sept. 1847</td>
+        <td data-l="Repères">Née à Saint-Ambroise-de-la-Jeune-Lorette</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Claire Sébastien</td>
+        <td data-l="Dates">24 juin 1849 – 19 déc. 1923</td>
+        <td data-l="Repères">Décédée à l’Hôpital du Sacré-Cœur, Québec (74 ans)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="Enfant">Maurice Bastien (Sarenhes)</td>
+        <td data-l="Dates">17 août 1855 – 17 avr. 1932</td>
+        <td data-l="Repères">Marié à Adélaïde Théberge (1853–1920) &bull; Manufacturier et Grand Chef (1909–1916)</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Antoine O. Bastien</td>
+        <td data-l="Dates">11 juill. 1857 – 5 déc. 1931</td>
+        <td data-l="Repères">Marié le 11 juin 1888 à Éléonore St-Amand &bull; Agent du Département des affaires des sauvages d’Ottawa</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Narcisse Sébastien</td>
+        <td data-l="Dates">23 juill. 1859 – 20 janv. 1933</td>
+        <td data-l="Repères">Marié à Georgiana Aubin (1865–1940)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5 -->
+<section id="lignee">
+  <h2><span class="num">5</span>Lignée ancestrale</h2>
+  <p>Maurice Sébastien appartient à la descendance directe de <strong>Paul Tsa8enhohi</strong> (vers 1693–1774), grand chef des Hurons-Wendats, par son fils <strong>Étienne Eha8ennon</strong>, son petit-fils <strong>Sébastien Sarenhes</strong> et son père <strong>Stanislas Koska Sébastien</strong>.</p>
+
+  <table>
+    <thead>
+      <tr><th>Gén.</th><th>Ancêtre</th><th>Dates</th><th>Conjointe &amp; repères</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Gén.">1</td>
+        <td data-l="Ancêtre">Paul Tsa8enhohi</td>
+        <td data-l="Dates">v. 1693 – 1774</td>
+        <td data-l="Repères">Marie Josèphe Tsoendask8a &bull; Grand Chef des Hurons-Wendats (1693–1774)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">2</td>
+        <td data-l="Ancêtre">Étienne Eha8ennon</td>
+        <td data-l="Dates">v. 1715 – av. 1767</td>
+        <td data-l="Repères">Geneviève Andhechonniak (m. v. 1740, Jeune-Lorette)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">3</td>
+        <td data-l="Ancêtre">Sébastien Sarenhes</td>
+        <td data-l="Dates">v. 1749 – 1835</td>
+        <td data-l="Repères">Marie Hotte (m. 1778, Jeune-Lorette)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">4</td>
+        <td data-l="Ancêtre">Stanislas Koska Sébastien</td>
+        <td data-l="Dates">1799 – 1845</td>
+        <td data-l="Repères">Henriette Rodridet / Picard (m. 1818) &bull; Fondateur d’atelier (1826)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="Gén.">5</td>
+        <td data-l="Ancêtre">Maurice Sébastien (Agnolien)</td>
+        <td data-l="Dates">1823 – 1896</td>
+        <td data-l="Repères">Marie Loubier &bull; Cultivateur, artisan et Grand Chef (1883–1896)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">6</td>
+        <td data-l="Ancêtre">Maurice Bastien (Sarenhes)</td>
+        <td data-l="Dates">1855 – 1932</td>
+        <td data-l="Repères">Adélaïde Théberge &bull; Manufacturier &amp; Grand Chef (1909–1916)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 6 -->
+<section id="sources">
+  <h2><span class="num">6</span>Notes et sources</h2>
+  <p class="note">Notice établie à partir des archives généalogiques familiales (<em>Descendants de Paul Tsa8enhohi</em>), de l’arbre Geneanet et des sources biographiques historiques.</p>
+
+  <div class="srcgroup">
+    <h3>Généalogie et archives familiales</h3>
+    <ul class="src">
+      <li>Archives familiales : <em>Descendants de Paul Tsa8enhohi</em> (généalogie Sébastien / Bastien)</li>
+      <li>Geneanet : <a href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=sebastien&amp;oc=0&amp;p=maurice&amp;type=tree" target="_blank" rel="noopener noreferrer">Fiche de Maurice Sébastien (philsebastien_w)</a></li>
+    </ul>
+
+    <h3>Sources biographiques et historiques</h3>
+    <ul class="src">
+      <li>Dictionnaire biographique du Canada (Volume XVII, 1941–1950) : <a href="https://www.biographi.ca/fr/bio/bastien_ludger_17F.html" target="_blank" rel="noopener noreferrer">Notice biographique de Ludger Bastien (Sarenhes) — mentions de Maurice [Agnolien], grand chef de 1883 à 1896, et de l’atelier fondé en 1826 par Stanislas Sébastien</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Page générée à partir des archives familiales <em>Descendants de Paul Tsa8enhohi</em> &bull;
+  <a href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=sebastien&amp;oc=0&amp;p=maurice&amp;type=tree" target="_blank" rel="noopener noreferrer">Arbre Geneanet</a>
+</footer>
+
+</body>
+</html>

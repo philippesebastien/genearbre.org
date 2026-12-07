@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludger Bastien, Sarenhes (1879–1948)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e7; --paper:#fffdf8; --ink:#2a2420; --muted:#6d6257;
+    --accent:#7a1f2b; --accent-2:#b08d4f; --line:#e3d9c6; --navy:#1f2c44;
+    --hl:#f3ead7;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.7}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:hover{color:var(--navy)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  /* Barre de navigation supérieure */
+  .topnav{background:var(--navy);color:#e9e2d2;font-size:14px}
+  .topnav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 20px}
+  .topnav a{color:#e9e2d2;text-decoration:none;border-bottom:1px solid transparent}
+  .topnav a:hover{border-bottom-color:var(--accent-2);color:#fff}
+
+  /* En-tête héroïque */
+  .hero{background:linear-gradient(160deg,#1f2c44 0%,#2d1a22 100%);color:#f4ecda;padding:64px 0 56px;text-align:center;border-bottom:4px solid var(--accent-2)}
+  .hero .gen{letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--accent-2);margin:0 0 14px}
+  .hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 10px}
+  .hero .dates{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,3.5vw,30px);color:var(--accent-2);margin:0 0 14px}
+  .hero .sub{font-style:italic;color:#d8cdb4;margin:0}
+
+  main{padding:36px 0 60px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:30px 34px;margin:0 0 26px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1.2;margin:0 0 16px;color:var(--navy);display:flex;gap:14px;align-items:baseline}
+  h2 .num{font-size:20px;color:var(--accent-2);font-weight:700;min-width:30px}
+  h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;margin:26px 0 8px;color:var(--accent)}
+  p{margin:0 0 14px}
+
+  /* Fiche d'identité */
+  .identity{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 0}
+  .identity div{padding:12px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+  .identity div:nth-child(2n){border-right:0}
+  .identity div:nth-last-child(-n+2){border-bottom:0}
+  .identity dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+  .identity dd{margin:0;font-size:16px;line-height:1.45}
+
+  .highlight{background:var(--hl);border-left:4px solid var(--accent);padding:16px 20px;margin:18px 0;border-radius:0 6px 6px 0}
+  .highlight p:last-child{margin-bottom:0}
+  .note{font-size:14.5px;color:var(--muted)}
+
+  /* Arbre généalogique */
+  .tree{display:flex;flex-direction:column;align-items:center;gap:0;margin:22px 0 6px;font-size:15px}
+  .node{background:#fff;border:1.5px solid var(--navy);border-radius:6px;padding:10px 16px;text-align:center;min-width:230px;max-width:100%}
+  .node small{display:block;color:var(--muted);font-size:13px}
+  .node.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .node.main small{color:#cfc6b0}
+  .node.sp{border-style:dashed;border-color:var(--accent-2)}
+  .vline{width:2px;height:20px;background:var(--navy)}
+  .couple{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .couple .amp{color:var(--accent);font-size:22px}
+
+  /* Tableaux */
+  table{width:100%;border-collapse:collapse;font-size:15.5px;margin:10px 0 6px}
+  th{background:var(--navy);color:#f4ecda;text-align:left;font-weight:500;padding:10px 12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr.highlight-row td{background:var(--hl);font-weight:600}
+
+  /* Chronologie */
+  .timeline{list-style:none;margin:18px 0 0;padding:0 0 0 22px;border-left:2px solid var(--accent-2)}
+  .timeline li{position:relative;margin:0 0 16px;padding-left:6px}
+  .timeline li::before{content:"";position:absolute;left:-30px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+  .timeline .d{font-weight:600;color:var(--navy)}
+
+  /* Bouton d'archive */
+  .btn-link{
+    display:inline-block;background:var(--navy);color:#f4ecda;text-decoration:none;
+    padding:9px 16px;border-radius:4px;font-size:14.5px;margin-top:6px;
+    border:1px solid var(--navy)
+  }
+  .btn-link:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* Sources */
+  ul.src{padding-left:20px;margin:6px 0 14px;font-size:14.5px}
+  ul.src li{margin-bottom:5px;overflow-wrap:anywhere}
+  .srcgroup{margin-top:22px;padding-top:6px;border-top:1px dashed var(--line)}
+  .srcgroup h3{font-size:20px;margin-top:12px}
+
+  /* Pied de page */
+  footer{background:var(--navy);color:#cfc6b0;text-align:center;padding:26px 20px;font-size:14px}
+  footer a{color:#e9e2d2}
+
+  @media (max-width:700px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    h2{font-size:27px}
+    .identity{grid-template-columns:1fr}
+    .identity div{border-right:0}
+    .identity div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+    .identity div:last-child{border-bottom:0}
+    table,thead,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;padding:6px 4px;background:#fff}
+    td{border:0;padding:5px 10px;text-align:left!important}
+    td[data-l]::before{content:attr(data-l) " : ";font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  }
+  @media print{.topnav{display:none} body{background:#fff} section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="genealogiesebastien.html">← Arbre Sébastien / Bastien</a>
+    <a href="#fiche">Fiche</a>
+    <a href="#naissance">Origines &amp; famille</a>
+    <a href="#affaires">Industrie &amp; affaires</a>
+    <a href="#politique">Parcours politique &amp; Wendake</a>
+    <a href="#lignee">Lignée ancestrale</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="gen">Archives Familiales &bull; Généalogie Sébastien / Bastien</p>
+    <h1>Ludger Bastien</h1>
+    <p class="dates">18 octobre 1879 – 18 septembre 1948</p>
+    <p class="sub">Sarenhes (« Le Grand Arbre ») — Tanneur, manufacturier, grand chef huron-wendat et député de Québec</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="fiche">
+  <h2><span class="num">1</span>Fiche d’identité</h2>
+  <p>Baptisé Maurice-Ludger Sébastien et connu sous son nom huron-wendat <strong>Sarenhes</strong> (« Le Grand Arbre »), Ludger Bastien naît le 18 octobre 1879 à Saint-Ambroise-de-la-Jeune-Lorette (Loretteville), fils de Maurice Bastien (Sarenhes) et d’Adélaïde Théberge. Entrepreneur prospère dans la tannerie et la fabrication de chaussures, mocassins et raquettes, il est chef du conseil des Hurons de Loretteville (1904–1917), conseiller municipal de Loretteville (1912–1917), député conservateur de Québec à l’Assemblée législative (1924–1927, premier Autochtone élu à siéger à cette Chambre) puis grand chef du conseil des Hurons (1929–1935). Il épouse Marie-Joséphine Martel le 19 mai 1903 et décède à Montréal le 18 septembre 1948, à 68 ans.</p>
+  <dl class="identity">
+    <div><dt>Naissance &amp; baptême</dt><dd>18 octobre 1879, Loretteville (Saint-Ambroise-de-la-Jeune-Lorette)</dd></div>
+    <div><dt>Nom autochtone</dt><dd>Sarenhes (« Le Grand Arbre ») ; baptisé Maurice-Ludger Sébastien</dd></div>
+    <div><dt>Parents</dt><dd>Maurice Bastien (Sarenhes) &amp; Adélaïde Théberge</dd></div>
+    <div><dt>Conjointe</dt><dd>Marie-Joséphine Martel (m. 19 mai 1903 à Loretteville)</dd></div>
+    <div><dt>Activités d’affaires</dt><dd>Tanneur, corroyeur, manufacturier (cuir, mocassins, raquettes), éleveur de renards</dd></div>
+    <div><dt>Fonctions publiques</dt><dd>Chef (1904–1917) &amp; Grand Chef (1929–1935) ; conseiller municipal (1912–1917) ; député (1924–1927)</dd></div>
+    <div><dt>Décès</dt><dd>18 septembre 1948 à Montréal (68 ans et 11 mois)</dd></div>
+    <div><dt>Inhumation</dt><dd>22 septembre 1948, cimetière de Notre-Dame-de-Lorette (Wendake)</dd></div>
+  </dl>
+  <p style="margin-top:18px;margin-bottom:0">
+    <a class="btn-link" href="https://gw.geneanet.org/philsebastien_w?lang=en&amp;n=bastien&amp;oc=0&amp;p=ludger&amp;type=tree" target="_blank" rel="noopener noreferrer">Consulter la fiche de Ludger Bastien sur Geneanet</a>
+  </p>
+</section>
+
+<!-- 2 -->
+<section id="naissance">
+  <h2><span class="num">2</span>Origines familiales et environnement à Loretteville / Wendake</h2>
+  <p>Élevé au sein d’une famille nombreuse (quatorze enfants au total, cinq sœurs et neuf frères) à Saint-Ambroise-de-la-Jeune-Lorette (devenue Loretteville), à la frontière de la communauté huronne-wendate de Jeune-Lorette (Wendake), Ludger Bastien grandit dans un milieu où l’artisanat traditionnel du cuir, des raquettes et des canots côtoie l’essor industriel lié au marché de Québec et au chemin de fer.</p>
+  <p>Son père, <strong>Maurice Bastien (Sarenhes)</strong>, dirige dès 1878 la principale manufacture familiale — devenue officiellement <em>Bastien Brothers</em> après 1920 — et est grand chef du conseil de la nation huronne de 1909 à 1916. Son grand-père paternel, <strong>Maurice Sébastien (Agnolien)</strong>, est grand chef de 1883 à 1896, après avoir pris la suite d’un petit atelier fondé en 1826 par <strong>Stanislas Koska Sébastien</strong>.</p>
+
+  <div class="tree">
+    <div class="couple">
+      <div class="node">Maurice Bastien (Sarenhes)<small>Manufacturier &amp; grand chef (1909–1916)</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Adélaïde Théberge<small>1853–1920</small></div>
+    </div>
+    <div class="vline"></div>
+    <div class="couple">
+      <div class="node main">Ludger Bastien (Sarenhes)<small>1879–1948, marié 1903</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Marie-Joséphine Martel<small>Fille de François-Xavier Martel</small></div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <p><strong>Double appartenance affirmée.</strong> Fils d’un père huron-wendat et d’une mère canadienne-française, Ludger Bastien résume lui-même son identité par ces mots : <em>« Je suis donc huron et canadien-français »</em>. Il épouse le 19 mai 1903, à Saint-Ambroise-de-la-Jeune-Lorette, Marie-Joséphine Martel, avec laquelle il a douze enfants (dont neuf atteignent l’âge adulte).</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="affaires">
+  <h2><span class="num">3</span>Carrière d’industriel et d’homme d’affaires</h2>
+  <p>Après un cours commercial chez les Frères des écoles chrétiennes à Québec, Ludger Bastien entre en 1900 dans l’entreprise familiale. Il contribue à moderniser et mécaniser le tannage et la fabrication de mocassins, de chaussures et d’articles en cuir dans un contexte de forte concurrence économique.</p>
+
+  <ul class="timeline">
+    <li>
+      <span class="d">Dirigeant manufacturier</span> — Président de <em>Bastien et Bastien Limitée</em> et de <em>Bastien, Cloutier et Gagnon, Limitée</em> ; vice-président d’<em>Alex. Bastien, Limitée</em> et de <em>Bastien Silver Fox Breeders Limited</em> (élevage de renards argentés).
+    </li>
+    <li>
+      <span class="d">Participations et infrastructures locales</span> — Actionnaire et actif dans plusieurs entreprises locales, dont la <em>Compagnie hydraulique et électrique de Lorette</em>, la <em>Compagnie de l’aqueduc Bastien</em>, la <em>Champion Engine Company, Limited</em>, la <em>Compagnie franco-canadienne de pelletries et de fourrures, Limitée</em>, <em>L’Étoile d’or, Limitée</em> et <em>Bastien garage, Limitée</em>.
+    </li>
+    <li>
+      <span class="d">Poursuites contre la ville de Québec (1914–1923)</span> — Face au tarissement périodique de l’eau de la rivière Saint-Charles nécessaire à sa tannerie à la suite de travaux d’aqueduc en amont, il engage des recours judiciaires qui aboutissent à une confirmation favorable jusqu’au Conseil privé de Londres en 1920, puis à un règlement global de 175 000 $ en 1923 avec son frère Ernest.
+    </li>
+    <li>
+      <span class="d">Vie associative et économique</span> — Membre de l’Association des manufacturiers canadiens, de la Chambre de commerce de Québec et des Chevaliers de Colomb ; ses entreprises permettent à ses manufactures de traverser la Grande Dépression des années 1930.
+    </li>
+  </ul>
+</section>
+
+<!-- 4 -->
+<section id="politique">
+  <h2><span class="num">4</span>Engagement municipal, politique et communautaire</h2>
+  <p>Initié très tôt à l’univers parlementaire — il est page à l’Assemblée législative de Québec en 1895 à l’âge de 15 ans —, Ludger Bastien mène de front l’action municipale, la vie politique provinciale et la gouvernance autochtone.</p>
+
+  <table>
+    <thead>
+      <tr><th>Période</th><th>Fonction / Événement</th><th>Précisions</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Période">1904 – 1917</td>
+        <td data-l="Fonction">Chef délégué du conseil des Hurons</td>
+        <td data-l="Précisions">Conseil de la nation huronne de Jeune-Lorette / Loretteville</td>
+      </tr>
+      <tr>
+        <td data-l="Période">1912 – 1917</td>
+        <td data-l="Fonction">Conseiller municipal de Loretteville</td>
+        <td data-l="Précisions">Actif lors de l’essor des ganteries et manufactures locales</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="Période">5 nov. 1924 – 1927</td>
+        <td data-l="Fonction">Député conservateur de Québec</td>
+        <td data-l="Précisions">Élu à une élection partielle ; premier Autochtone à siéger à l’Assemblée législative du Québec (défait en 1927 et 1931 ; candidat de l’Union nationale en 1944)</td>
+      </tr>
+      <tr>
+        <td data-l="Période">1929 – 1935</td>
+        <td data-l="Fonction">Grand Chef du conseil des Hurons</td>
+        <td data-l="Précisions">Élu en 1929 et réélu en 1932 ; défend l’industrie, l’économie et l’identité huronne-wendate</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="highlight">
+    <p><strong>Mémoire toponymique.</strong> La ville de Québec a honoré sa mémoire en donnant le nom de <strong>boulevard Bastien</strong> à une artère associée à son parcours et à l’histoire de Loretteville et de Wendake.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="lignee">
+  <h2><span class="num">5</span>Repères de lignée ancestrale</h2>
+  <p>La lignée de Ludger Bastien s’inscrit dans la descendance de <strong>Paul Tsa8enhohi</strong> (grand chef des Hurons-Wendats) et de la branche des <strong>Sébastien / Bastien</strong> de Jeune-Lorette / Loretteville, depuis l’ancêtre <strong>Étienne Eha8ennon</strong> et <strong>Sébastien Sarenhes</strong>.</p>
+
+  <table>
+    <thead>
+      <tr><th>Repère</th><th>Personne</th><th>Dates</th><th>Rôle / Lien</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Repère">Aïeul</td>
+        <td data-l="Personne">Paul Tsa8enhohi</td>
+        <td data-l="Dates">v. 1693 – 1774</td>
+        <td data-l="Rôle">Grand chef des Hurons-Wendats</td>
+      </tr>
+      <tr>
+        <td data-l="Repère">Bisaïeul</td>
+        <td data-l="Personne">Étienne Eha8ennon</td>
+        <td data-l="Dates">v. 1715 – av. 1767</td>
+        <td data-l="Rôle">Fils de Paul Tsa8enhohi ; marié à Geneviève Andhechonniak</td>
+      </tr>
+      <tr>
+        <td data-l="Repère">Trisaïeul</td>
+        <td data-l="Personne">Sébastien Sarenhes</td>
+        <td data-l="Dates">v. 1749 – 1835</td>
+        <td data-l="Rôle">Fils d’Étienne Eha8ennon ; marié à Marie Hotte (1778)</td>
+      </tr>
+      <tr>
+        <td data-l="Repère">Grand-père</td>
+        <td data-l="Personne">Maurice Sébastien (Agnolien)</td>
+        <td data-l="Dates">1823 – 1896</td>
+        <td data-l="Rôle">Grand chef huron (1883–1896) ; marié à Marie Loubier</td>
+      </tr>
+      <tr>
+        <td data-l="Repère">Père</td>
+        <td data-l="Personne">Maurice Bastien (Sarenhes)</td>
+        <td data-l="Dates">1855 – 1932</td>
+        <td data-l="Rôle">Manufacturier &amp; grand chef (1909–1916) ; marié à Adélaïde Théberge</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="Repère">Sujet</td>
+        <td data-l="Personne">Ludger Bastien (Sarenhes)</td>
+        <td data-l="Dates">1879 – 1948</td>
+        <td data-l="Rôle">Tanneur, manufacturier, grand chef &amp; député ; marié à Marie-Joséphine Martel (1903)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 6 -->
+<section id="sources">
+  <h2><span class="num">6</span>Sources et références</h2>
+  <p class="note">Notice compilée à partir de l’arbre généalogique familial sur Geneanet et de sources biographiques et patrimoniales publiques.</p>
+
+  <div class="srcgroup">
+    <h3>Généalogie</h3>
+    <ul class="src">
+      <li>Geneanet : <a href="https://gw.geneanet.org/philsebastien_w?lang=en&amp;n=bastien&amp;oc=0&amp;p=ludger&amp;type=tree" target="_blank" rel="noopener noreferrer">Fiche de Ludger Bastien (philsebastien_w)</a></li>
+    </ul>
+
+    <h3>Sources institutionnelles et encyclopédiques</h3>
+    <ul class="src">
+      <li>Assemblée nationale du Québec : <a href="https://www.assnat.qc.ca/en/deputes/bastien-ludger-1865/biographie.html" target="_blank" rel="noopener noreferrer">Biographie de Ludger Bastien (1879–1948)</a></li>
+      <li>Dictionnaire biographique du Canada : <a href="https://www.biographi.ca/fr/bio/bastien_ludger_17F.html" target="_blank" rel="noopener noreferrer">Bastien, Ludger (Sarenhes) (baptisé Maurice-Ludger Sébastien)</a></li>
+      <li>Commission de toponymie du Québec : <a href="https://toponymie.gouv.qc.ca/ct/ToposWeb/Fiche.aspx?no_seq=182987" target="_blank" rel="noopener noreferrer">Fiche toponymique — Boulevard Bastien</a></li>
+      <li>Répertoire du patrimoine culturel du Québec : <a href="https://www.patrimoine-culturel.gouv.qc.ca/detail.do?methode=consulter&amp;id=15378&amp;type=pge" target="_blank" rel="noopener noreferrer">Bastien, Ludger</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Page générée à partir de l’arbre généalogique et de sources historiques publiques &bull;
+  <a href="https://gw.geneanet.org/philsebastien_w?lang=en&amp;n=bastien&amp;oc=0&amp;p=ludger&amp;type=tree" target="_blank" rel="noopener noreferrer">Fiche Geneanet de Ludger Bastien</a>
+</footer>
+
+</body>
+</html>

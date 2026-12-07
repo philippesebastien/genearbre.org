@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maurice Bastien, Sarenhes (1855–1932)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e7; --paper:#fffdf8; --ink:#2a2420; --muted:#6d6257;
+    --accent:#7a1f2b; --accent-2:#b08d4f; --line:#e3d9c6; --navy:#1f2c44;
+    --hl:#f3ead7;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.7}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:hover{color:var(--navy)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  /* Barre de navigation supérieure */
+  .topnav{background:var(--navy);color:#e9e2d2;font-size:14px}
+  .topnav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 20px}
+  .topnav a{color:#e9e2d2;text-decoration:none;border-bottom:1px solid transparent}
+  .topnav a:hover{border-bottom-color:var(--accent-2);color:#fff}
+
+  /* En-tête héroïque */
+  .hero{background:linear-gradient(160deg,#1f2c44 0%,#2d1a22 100%);color:#f4ecda;padding:64px 0 56px;text-align:center;border-bottom:4px solid var(--accent-2)}
+  .hero .gen{letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--accent-2);margin:0 0 14px}
+  .hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 10px}
+  .hero .dates{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,3.5vw,30px);color:var(--accent-2);margin:0 0 14px}
+  .hero .sub{font-style:italic;color:#d8cdb4;margin:0}
+
+  main{padding:36px 0 60px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:30px 34px;margin:0 0 26px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1.2;margin:0 0 16px;color:var(--navy);display:flex;gap:14px;align-items:baseline}
+  h2 .num{font-size:20px;color:var(--accent-2);font-weight:700;min-width:30px}
+  h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;margin:26px 0 8px;color:var(--accent)}
+  p{margin:0 0 14px}
+
+  /* Fiche d'identité */
+  .identity{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 0}
+  .identity div{padding:12px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+  .identity div:nth-child(2n){border-right:0}
+  .identity div:nth-last-child(-n+2){border-bottom:0}
+  .identity dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+  .identity dd{margin:0;font-size:16px;line-height:1.45}
+  .identity .full{grid-column:1/-1;border-right:0;border-bottom:0}
+
+  .highlight{background:var(--hl);border-left:4px solid var(--accent);padding:16px 20px;margin:18px 0;border-radius:0 6px 6px 0}
+  .highlight p:last-child{margin-bottom:0}
+  .note{font-size:14.5px;color:var(--muted)}
+
+  /* Arbre généalogique */
+  .tree{display:flex;flex-direction:column;align-items:center;gap:0;margin:22px 0 6px;font-size:15px}
+  .node{background:#fff;border:1.5px solid var(--navy);border-radius:6px;padding:10px 16px;text-align:center;min-width:230px;max-width:100%}
+  .node small{display:block;color:var(--muted);font-size:13px}
+  .node.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .node.main small{color:#cfc6b0}
+  .node.sp{border-style:dashed;border-color:var(--accent-2)}
+  .vline{width:2px;height:20px;background:var(--navy)}
+  .couple{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .couple .amp{color:var(--accent);font-size:22px}
+
+  /* Tableaux */
+  table{width:100%;border-collapse:collapse;font-size:15.5px;margin:10px 0 6px}
+  th{background:var(--navy);color:#f4ecda;text-align:left;font-weight:500;padding:10px 12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr.highlight-row td{background:var(--hl);font-weight:600}
+
+  /* Chronologie */
+  .timeline{list-style:none;margin:18px 0 0;padding:0 0 0 22px;border-left:2px solid var(--accent-2)}
+  .timeline li{position:relative;margin:0 0 16px;padding-left:6px}
+  .timeline li::before{content:"";position:absolute;left:-30px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+  .timeline .d{font-weight:600;color:var(--navy)}
+
+  /* Fiches enfants */
+  .kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:18px}
+  .kid{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:#fff}
+  .kid h3{margin:0 0 6px;font-size:21px}
+  .kid p{margin:0 0 8px;font-size:15.5px}
+  .kid p:last-child{margin-bottom:0}
+
+  /* Bouton d'archive */
+  .btn-link{
+    display:inline-block;background:var(--navy);color:#f4ecda;text-decoration:none;
+    padding:9px 16px;border-radius:4px;font-size:14.5px;margin-top:6px;
+    border:1px solid var(--navy)
+  }
+  .btn-link:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* Sources */
+  ul.src{padding-left:20px;margin:6px 0 14px;font-size:14.5px}
+  ul.src li{margin-bottom:5px;overflow-wrap:anywhere}
+  .srcgroup{margin-top:22px;padding-top:6px;border-top:1px dashed var(--line)}
+  .srcgroup h3{font-size:20px;margin-top:12px}
+
+  /* Pied de page */
+  footer{background:var(--navy);color:#cfc6b0;text-align:center;padding:26px 20px;font-size:14px}
+  footer a{color:#e9e2d2}
+
+  @media (max-width:700px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    h2{font-size:27px}
+    .identity{grid-template-columns:1fr}
+    .identity div{border-right:0}
+    .identity div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+    .identity div:last-child{border-bottom:0}
+    table,thead,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;padding:6px 4px;background:#fff}
+    td{border:0;padding:5px 10px;text-align:left!important}
+    td[data-l]::before{content:attr(data-l) " : ";font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  }
+  @media print{.topnav{display:none} body{background:#fff} section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="genealogiesebastien.html">← Arbre Sébastien / Bastien</a>
+    <a href="Ludger_Bastien_1879-1948.html">Ludger (fils)</a>
+    <a href="#fiche">Fiche</a>
+    <a href="#naissance">Origines &amp; famille</a>
+    <a href="#carriere">Manufacture &amp; Grand Chef</a>
+    <a href="#mariage">Mariage &amp; descendance</a>
+    <a href="#lignee">Lignée ancestrale</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="gen">Archives Familiales &bull; Généalogie Sébastien / Bastien</p>
+    <h1>Maurice Bastien</h1>
+    <p class="dates">17 août 1855 – 17 avril 1932</p>
+    <p class="sub">Sarenhes (« Le Grand Arbre ») — Grand Chef de la Nation huronne-wendate (1909–1916) et pionnier de l’industrie du cuir et des raquettes</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="fiche">
+  <h2><span class="num">1</span>Fiche d’identité</h2>
+  <p>Maurice Bastien naît le 17 août 1855 à Saint-Ambroise-de-la-Jeune-Lorette (Loretteville), fils de Maurice Sébastien (Agnolien), grand chef des Hurons-Wendats de 1883 à 1896, et de Marie Loubier. Connu sous le nom traditionnel de <strong>Sarenhes</strong> (« Le Grand Arbre »), il prend dès 1878 la direction de la principale manufacture de la communauté, à l’origine de la célèbre maison <em>Bastien Brothers</em>, et exerce la charge de <strong>Grand Chef du conseil de la nation huronne de 1909 à 1916</strong>. De son mariage avec Adélaïde Théberge naissent quatorze enfants. Il décède à Notre-Dame-de-Lorette le 17 avril 1932, à l’âge de 76 ans.</p>
+  <dl class="identity">
+    <div><dt>Naissance</dt><dd>17 août 1855, Saint-Ambroise-de-la-Jeune-Lorette (Loretteville)</dd></div>
+    <div><dt>Nom autochtone</dt><dd>Sarenhes (« Le Grand Arbre »)</dd></div>
+    <div><dt>Parents</dt><dd>Maurice Sébastien, Agnolien (1823–1896) &amp; Marie Loubier (née 1824)</dd></div>
+    <div><dt>Conjointe</dt><dd>Adélaïde Théberge (1853–1920)</dd></div>
+    <div><dt>Profession</dt><dd>Manufacturier, tanneur, fabricant de raquettes et de mocassins</dd></div>
+    <div><dt>Titre communautaire</dt><dd>Grand Chef du conseil de la nation huronne-wendate (1909–1916)</dd></div>
+    <div><dt>Descendance</dt><dd>14 enfants (dont Ludger, Armand, Joseph, Alexandre, Cyrille et Maurice)</dd></div>
+    <div><dt>Décès</dt><dd>17 avril 1932 à Notre-Dame-de-Lorette (76 ans)</dd></div>
+  </dl>
+  <p style="margin-top:18px;margin-bottom:0">
+    <a class="btn-link" href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=bastien&amp;oc=0&amp;p=maurice&amp;type=tree" target="_blank" rel="noopener noreferrer">Consulter la fiche de Maurice Bastien sur Geneanet</a>
+  </p>
+</section>
+
+<!-- 2 -->
+<section id="naissance">
+  <h2><span class="num">2</span>Origines familiales et héritage artisanal</h2>
+  <p>Né le <strong>17 août 1855</strong> à Saint-Ambroise-de-la-Jeune-Lorette, à la lisière de la communauté huronne de Jeune-Lorette (Wendake), Maurice Bastien grandit au sein d’une lignée où l’artisanat traditionnel — raquettes, canots, mocassins — et l’engagement envers la nation constituent un héritage transmis de génération en génération.</p>
+  <p>Son grand-père paternel, <strong>Stanislas Koska Sébastien</strong> (1799–1845), avait fondé dès <strong>1826</strong> un premier atelier de fabrication de raquettes, de canots et de mocassins. Son père, <strong>Maurice Sébastien (Agnolien)</strong> (1823–1896), cultivateur et artisan reconnu, dirige le conseil de la nation en tant que <strong>Grand Chef de 1883 à 1896</strong> et assure la continuité de cet atelier familial.</p>
+
+  <div class="tree">
+    <div class="couple">
+      <div class="node">Maurice Sébastien (Agnolien)<small>1823–1896 &bull; Grand Chef (1883–1896)</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Marie Loubier<small>née 26 mars 1824, Beauceville</small></div>
+    </div>
+    <div class="vline"></div>
+    <div class="couple">
+      <div class="node main">Maurice Bastien (Sarenhes)<small>1855–1932 &bull; Grand Chef (1909–1916)</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Adélaïde Théberge<small>1853–1920</small></div>
+    </div>
+  </div>
+
+  <div class="highlight">
+    <p><strong>Une dynastie de Grands Chefs et de bâtisseurs.</strong> Trois générations consécutives de cette branche exercent la plus haute fonction politique de Jeune-Lorette (Wendake) : <strong>Maurice Sébastien (Agnolien)</strong> (1883–1896), son fils <strong>Maurice Bastien (Sarenhes)</strong> (1909–1916), puis son petit-fils <strong>Ludger Bastien (Sarenhes)</strong> (1929–1935).</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="carriere">
+  <h2><span class="num">3</span>Développement manufacturier et mandat de Grand Chef</h2>
+  <p>Dès <strong>1878</strong>, à l’âge de 23 ans, Maurice Bastien prend en main la direction de la principale manufacture familiale. Sous son impulsion, puis avec l’appui de ses fils à partir de 1900, l’atelier artisanal se transforme progressivement en une véritable industrie manufacturière.</p>
+
+  <ul class="timeline">
+    <li>
+      <span class="d">1878 — Direction de la manufacture familiale</span> — Maurice Bastien dirige la fabrique qui s’impose comme le principal employeur de Jeune-Lorette et de Saint-Ambroise-de-la-Jeune-Lorette, produisant à grande échelle raquettes, mocassins, chaussures et articles de cuir écoulés partout au Canada et aux États-Unis.
+    </li>
+    <li>
+      <span class="d">1900–1920 — Modernisation et naissance de « Bastien Brothers »</span> — Avec l’entrée dans les affaires de son fils Ludger et de plusieurs de ses frères (notamment Armand, Alexandre, Cyrille et Ernest), la tannerie et la confection sont mécanisées. Après 1920, l’entreprise familiale prend officiellement le nom de <strong>Bastien Brothers</strong> (raison sociale qui perdurera jusqu’en 1989).
+    </li>
+    <li>
+      <span class="d">1909–1916 — Grand Chef du conseil de la nation huronne</span> — Fort de son autorité morale, de son enracinement familial et de son rôle économique au sein de la communauté, Maurice Bastien (Sarenhes) est élu <strong>Grand Chef du conseil de la nation huronne-wendate</strong>, fonction qu’il occupe pendant sept ans, durant la période charnière de la Première Guerre mondiale et de l’industrialisation de Loretteville.
+    </li>
+  </ul>
+
+  <div class="highlight">
+    <p><strong>La transmission du nom « Sarenhes ».</strong> Le nom autochtone <em>Sarenhes</em> (« Le Grand Arbre »), illustrant l’envergure et le rayonnement de sa lignée depuis son trisaïeul Sébastien Sarenhes (v. 1749–1835), est porté avec fierté par Maurice Bastien tout au long de sa chefferie avant d’être transmis à son fils aîné survivant, Ludger.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="mariage">
+  <h2><span class="num">4</span>Mariage et descendance (14 enfants)</h2>
+  <p>Maurice Bastien épouse <strong>Adélaïde Théberge</strong> (née le 29 septembre 1853 à Saint-Gabriel-de-Valcartier, décédée le 5 mars 1920 à Notre-Dame-de-Lorette). De leur union naissent quatorze enfants entre 1877 et 1894, dont plusieurs s’illustrent dans l’industrie du cuir, le commerce des fourrures, la gestion et la vie publique au Québec.</p>
+
+  <table>
+    <thead>
+      <tr><th>#</th><th>Enfant</th><th>Dates</th><th>Conjoint(e) &amp; repères</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="#">1</td>
+        <td data-l="Enfant">Marie-Louise Bastien</td>
+        <td data-l="Dates">1877 – ?</td>
+        <td data-l="Repères">Mariée le 26 septembre 1899 à Alphonse Jean (né 1866, St-Jean-Port-Joli)</td>
+      </tr>
+      <tr>
+        <td data-l="#">2</td>
+        <td data-l="Enfant">Maurice Bastien</td>
+        <td data-l="Dates">5 sept. 1877 – av. 1894</td>
+        <td data-l="Repères">Décédé jeune à Saint-Ambroise-de-la-Jeune-Lorette</td>
+      </tr>
+      <tr>
+        <td data-l="#">3</td>
+        <td data-l="Enfant">Télesphore Bastien</td>
+        <td data-l="Dates">14 sept. 1878 – ?</td>
+        <td data-l="Repères">Né à Saint-Ambroise-de-la-Jeune-Lorette</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="#">4</td>
+        <td data-l="Enfant">Ludger Bastien (Sarenhes)</td>
+        <td data-l="Dates">18 oct. 1879 – 18 sept. 1948</td>
+        <td data-l="Repères">Marié en 1903 à Marie-Joséphine Martel &bull; Manufacturier, député (1924–1927) et Grand Chef (1929–1935)</td>
+      </tr>
+      <tr>
+        <td data-l="#">5</td>
+        <td data-l="Enfant">Elmire Bastien</td>
+        <td data-l="Dates">17 mars 1881 – 15 juill. 1950</td>
+        <td data-l="Repères">Mariée le 19 mai 1903 au D<sup>r</sup> Eudore Charles Verret (1877–1948), médecin à Loretteville</td>
+      </tr>
+      <tr>
+        <td data-l="#">6</td>
+        <td data-l="Enfant">Armand Bastien</td>
+        <td data-l="Dates">5 juill. 1882 – 26 janv. 1949</td>
+        <td data-l="Repères">Marié le 21 juin 1905 à Blanche Bresse (1883–1979) ; décédé à Outremont</td>
+      </tr>
+      <tr>
+        <td data-l="#">7</td>
+        <td data-l="Enfant">Ernest Bastien</td>
+        <td data-l="Dates">30 août 1883 – ?</td>
+        <td data-l="Repères">Associé aux affaires familiales à Loretteville</td>
+      </tr>
+      <tr>
+        <td data-l="#">8</td>
+        <td data-l="Enfant">Joseph Bastien</td>
+        <td data-l="Dates">22 déc. 1884 – 2 fév. 1974</td>
+        <td data-l="Repères">Marié à Bérangère Gagnon (née 1910) &bull; Dirigeant (Manager) chez <em>Holt, Renfrew &amp; Co. Ltd.</em> à Québec</td>
+      </tr>
+      <tr>
+        <td data-l="#">9</td>
+        <td data-l="Enfant">Gazoli Bastien</td>
+        <td data-l="Dates">16 juill. 1886 – fév. 1970</td>
+        <td data-l="Repères">Né à Saint-Ambroise-de-la-Jeune-Lorette</td>
+      </tr>
+      <tr>
+        <td data-l="#">10</td>
+        <td data-l="Enfant">Alexandre Bastien</td>
+        <td data-l="Dates">25 déc. 1887 – 2 fév. 1974</td>
+        <td data-l="Repères">Marié le 21 mai 1912 à Marie-Bella Tourangeau &bull; Fondateur d’<em>Alex. Bastien Ltée</em></td>
+      </tr>
+      <tr>
+        <td data-l="#">11</td>
+        <td data-l="Enfant">Marie-Aline-Clara Bastien</td>
+        <td data-l="Dates">25 fév. 1889 – ?</td>
+        <td data-l="Repères">Née à Saint-Ambroise-de-la-Jeune-Lorette</td>
+      </tr>
+      <tr>
+        <td data-l="#">12</td>
+        <td data-l="Enfant">Cyrille Bastien</td>
+        <td data-l="Dates">9 nov. 1890 – 13 mai 1977</td>
+        <td data-l="Repères">Marié le 5 juin 1921 à Valéda Falardeau (1893–1954)</td>
+      </tr>
+      <tr>
+        <td data-l="#">13</td>
+        <td data-l="Enfant">Marie Rose Delphine Bastien</td>
+        <td data-l="Dates">11 juin 1892 – ?</td>
+        <td data-l="Repères">Née à Saint-Ambroise-de-la-Jeune-Lorette</td>
+      </tr>
+      <tr>
+        <td data-l="#">14</td>
+        <td data-l="Enfant">Maurice Bastien</td>
+        <td data-l="Dates">10 janv. 1894 – 8 juill. 1960</td>
+        <td data-l="Repères">Marié en 1921 à Angéline Boucher (1898–1986), puis en 1922 à Marie Martin (1871–1933)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5 -->
+<section id="lignee">
+  <h2><span class="num">5</span>Lignée ancestrale</h2>
+  <p>La lignée paternelle de Maurice Bastien remonte à <strong>Paul Tsa8enhohi</strong> (vers 1693–1774), grand chef des Hurons-Wendats, par son fils <strong>Étienne Eha8ennon</strong> et son petit-fils <strong>Sébastien Sarenhes</strong>, dont les descendants portent alternativement les patronymes <em>Sébastien</em> et <em>Bastien</em> à Jeune-Lorette.</p>
+
+  <table>
+    <thead>
+      <tr><th>Gén.</th><th>Ancêtre</th><th>Dates</th><th>Conjointe &amp; repères</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Gén.">1</td>
+        <td data-l="Ancêtre">Paul Tsa8enhohi</td>
+        <td data-l="Dates">v. 1693 – 1774</td>
+        <td data-l="Repères">Marie Josèphe Tsoendask8a &bull; Grand Chef des Hurons-Wendats (1693–1774)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">2</td>
+        <td data-l="Ancêtre">Étienne Eha8ennon</td>
+        <td data-l="Dates">v. 1715 – av. 1767</td>
+        <td data-l="Repères">Geneviève Andhechonniak (m. v. 1740, Jeune-Lorette)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">3</td>
+        <td data-l="Ancêtre">Sébastien Sarenhes</td>
+        <td data-l="Dates">v. 1749 – 1835</td>
+        <td data-l="Repères">Marie Hotte (m. 1778, Jeune-Lorette)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">4</td>
+        <td data-l="Ancêtre">Stanislas Koska Sébastien</td>
+        <td data-l="Dates">1799 – 1845</td>
+        <td data-l="Repères">Henriette Rodridet / Picard (m. 1818) &bull; Fondateur de l’atelier familial (1826)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">5</td>
+        <td data-l="Ancêtre">Maurice Sébastien (Agnolien)</td>
+        <td data-l="Dates">1823 – 1896</td>
+        <td data-l="Repères">Marie Loubier &bull; Grand Chef des Hurons-Wendats (1883–1896)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="Gén.">6</td>
+        <td data-l="Ancêtre">Maurice Bastien (Sarenhes)</td>
+        <td data-l="Dates">1855 – 1932</td>
+        <td data-l="Repères">Adélaïde Théberge &bull; Manufacturier &amp; Grand Chef (1909–1916)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">7</td>
+        <td data-l="Ancêtre">Ludger Bastien (Sarenhes)</td>
+        <td data-l="Dates">1879 – 1948</td>
+        <td data-l="Repères">Marie-Joséphine Martel (m. 1903) &bull; Député &amp; Grand Chef (1929–1935)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 6 -->
+<section id="sources">
+  <h2><span class="num">6</span>Notes et sources</h2>
+  <p class="note">Notice établie à partir des archives généalogiques familiales (<em>Descendants de Paul Tsa8enhohi</em>), de l’arbre Geneanet et des ouvrages et dictionnaires biographiques historiques.</p>
+
+  <div class="srcgroup">
+    <h3>Généalogie et archives familiales</h3>
+    <ul class="src">
+      <li>Archives familiales : <em>Descendants de Paul Tsa8enhohi</em> (généalogie Sébastien / Bastien)</li>
+      <li>Geneanet : <a href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=bastien&amp;oc=0&amp;p=maurice&amp;type=tree" target="_blank" rel="noopener noreferrer">Fiche de Maurice Bastien (philsebastien_w)</a></li>
+    </ul>
+
+    <h3>Sources biographiques et historiques</h3>
+    <ul class="src">
+      <li>Dictionnaire biographique du Canada (Volume XVII, 1941–1950) : <a href="https://www.biographi.ca/fr/bio/bastien_ludger_17F.html" target="_blank" rel="noopener noreferrer">Notice biographique de Ludger Bastien (Sarenhes) — contexte familial et manufacturier de Maurice Bastien</a></li>
+      <li>Répertoire du patrimoine culturel du Québec : <a href="https://www.patrimoine-culturel.gouv.qc.ca/detail.do?methode=consulter&amp;id=15378&amp;type=pge" target="_blank" rel="noopener noreferrer">Famille Bastien, Loretteville / Wendake</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Page générée à partir des archives familiales <em>Descendants de Paul Tsa8enhohi</em> &bull;
+  <a href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=bastien&amp;oc=0&amp;p=maurice&amp;type=tree" target="_blank" rel="noopener noreferrer">Arbre Geneanet</a>
+</footer>
+
+</body>
+</html>
