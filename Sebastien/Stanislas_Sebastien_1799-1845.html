@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stanislas Koska Sébastien (1799–1845)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e7; --paper:#fffdf8; --ink:#2a2420; --muted:#6d6257;
+    --accent:#7a1f2b; --accent-2:#b08d4f; --line:#e3d9c6; --navy:#1f2c44;
+    --hl:#f3ead7;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.7}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:hover{color:var(--navy)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  /* Barre de navigation supérieure */
+  .topnav{background:var(--navy);color:#e9e2d2;font-size:14px}
+  .topnav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 20px}
+  .topnav a{color:#e9e2d2;text-decoration:none;border-bottom:1px solid transparent}
+  .topnav a:hover{border-bottom-color:var(--accent-2);color:#fff}
+
+  /* En-tête héroïque */
+  .hero{background:linear-gradient(160deg,#1f2c44 0%,#2d1a22 100%);color:#f4ecda;padding:64px 0 56px;text-align:center;border-bottom:4px solid var(--accent-2)}
+  .hero .gen{letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--accent-2);margin:0 0 14px}
+  .hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 10px}
+  .hero .dates{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,3.5vw,30px);color:var(--accent-2);margin:0 0 14px}
+  .hero .sub{font-style:italic;color:#d8cdb4;margin:0}
+
+  main{padding:36px 0 60px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:30px 34px;margin:0 0 26px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1.2;margin:0 0 16px;color:var(--navy);display:flex;gap:14px;align-items:baseline}
+  h2 .num{font-size:20px;color:var(--accent-2);font-weight:700;min-width:30px}
+  h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;margin:26px 0 8px;color:var(--accent)}
+  p{margin:0 0 14px}
+
+  /* Fiche d'identité */
+  .identity{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 0}
+  .identity div{padding:12px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+  .identity div:nth-child(2n){border-right:0}
+  .identity div:nth-last-child(-n+2){border-bottom:0}
+  .identity dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+  .identity dd{margin:0;font-size:16px;line-height:1.45}
+
+  .highlight{background:var(--hl);border-left:4px solid var(--accent);padding:16px 20px;margin:18px 0;border-radius:0 6px 6px 0}
+  .highlight p:last-child{margin-bottom:0}
+  .note{font-size:14.5px;color:var(--muted)}
+
+  /* Arbre généalogique */
+  .tree{display:flex;flex-direction:column;align-items:center;gap:0;margin:22px 0 6px;font-size:15px}
+  .node{background:#fff;border:1.5px solid var(--navy);border-radius:6px;padding:10px 16px;text-align:center;min-width:230px;max-width:100%}
+  .node small{display:block;color:var(--muted);font-size:13px}
+  .node.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .node.main small{color:#cfc6b0}
+  .node.sp{border-style:dashed;border-color:var(--accent-2)}
+  .vline{width:2px;height:20px;background:var(--navy)}
+  .couple{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .couple .amp{color:var(--accent);font-size:22px}
+
+  /* Tableaux */
+  table{width:100%;border-collapse:collapse;font-size:15.5px;margin:10px 0 6px}
+  th{background:var(--navy);color:#f4ecda;text-align:left;font-weight:500;padding:10px 12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr.highlight-row td{background:var(--hl);font-weight:600}
+
+  /* Chronologie */
+  .timeline{list-style:none;margin:18px 0 0;padding:0 0 0 22px;border-left:2px solid var(--accent-2)}
+  .timeline li{position:relative;margin:0 0 16px;padding-left:6px}
+  .timeline li::before{content:"";position:absolute;left:-30px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+  .timeline .d{font-weight:600;color:var(--navy)}
+
+  /* Bouton d'archive */
+  .btn-link{
+    display:inline-block;background:var(--navy);color:#f4ecda;text-decoration:none;
+    padding:9px 16px;border-radius:4px;font-size:14.5px;margin-top:6px;
+    border:1px solid var(--navy)
+  }
+  .btn-link:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* Sources */
+  ul.src{padding-left:20px;margin:6px 0 14px;font-size:14.5px}
+  ul.src li{margin-bottom:5px;overflow-wrap:anywhere}
+  .srcgroup{margin-top:22px;padding-top:6px;border-top:1px dashed var(--line)}
+  .srcgroup h3{font-size:20px;margin-top:12px}
+
+  /* Pied de page */
+  footer{background:var(--navy);color:#cfc6b0;text-align:center;padding:26px 20px;font-size:14px}
+  footer a{color:#e9e2d2}
+
+  @media (max-width:700px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    h2{font-size:27px}
+    .identity{grid-template-columns:1fr}
+    .identity div{border-right:0}
+    .identity div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+    .identity div:last-child{border-bottom:0}
+    table,thead,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;padding:6px 4px;background:#fff}
+    td{border:0;padding:5px 10px;text-align:left!important}
+    td[data-l]::before{content:attr(data-l) " : ";font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  }
+  @media print{.topnav{display:none} body{background:#fff} section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="genealogiesebastien.html">← Arbre Sébastien / Bastien</a>
+    <a href="Maurice_Sebastien_1823-1896.html">Maurice (fils)</a>
+    <a href="#fiche">Fiche</a>
+    <a href="#naissance">Origines &amp; famille</a>
+    <a href="#carriere">Atelier artisanal (1826)</a>
+    <a href="#mariage">Mariage &amp; descendance</a>
+    <a href="#lignee">Lignée ancestrale</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="gen">Archives Familiales &bull; Généalogie Sébastien / Bastien</p>
+    <h1>Stanislas Koska Sébastien</h1>
+    <p class="dates">23 juin 1799 – 24 mars 1845</p>
+    <p class="sub">Artisan de la Jeune-Lorette — Fondateur en 1826 de l’atelier familial de raquettes, de canots et de mocassins</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="fiche">
+  <h2><span class="num">1</span>Fiche d’identité</h2>
+  <p>Stanislas Koska Sébastien naît et est baptisé le 23 juin 1799 à Saint-Ambroise-de-la-Jeune-Lorette (Loretteville), fils de Sébastien Sarenhes et de Marie Hotte. Ancré dans la communauté huronne-wendate de la Jeune-Lorette, il épouse Henriette Rodridet (ou Picard) le 27 octobre 1818. En <strong>1826</strong>, il fonde un petit atelier artisanal de fabrication de raquettes, de canots et de mocassins, jetant les bases d’une tradition manufacturière familiale qui s’étendra sur plusieurs générations. Il décède le 24 mars 1845 à Saint-Ambroise-de-la-Jeune-Lorette, à l’âge de 45 ans.</p>
+  <dl class="identity">
+    <div><dt>Naissance &amp; baptême</dt><dd>23 juin 1799, Saint-Ambroise-de-la-Jeune-Lorette (Loretteville)</dd></div>
+    <div><dt>Lignée</dt><dd>4<sup>e</sup> génération issue du Grand Chef Paul Tsa8enhohi</dd></div>
+    <div><dt>Parents</dt><dd>Sébastien Sarenhes (v. 1749–1835) &amp; Marie Hotte</dd></div>
+    <div><dt>Conjointe</dt><dd>Henriette Rodridet / Picard (1795–1879), mariés le 27 octobre 1818</dd></div>
+    <div><dt>Activité</dt><dd>Artisan et fondateur d’atelier (raquettes, canots et mocassins)</dd></div>
+    <div><dt>Réalisation marquante</dt><dd>Fondation de l’atelier artisanal familial à Jeune-Lorette en 1826</dd></div>
+    <div><dt>Descendance</dt><dd>Natalie, Maurice (Agnolien), Rémi, Julie, Hermine, Stanislas</dd></div>
+    <div><dt>Décès &amp; sépulture</dt><dd>24 mars 1845 à Saint-Ambroise-de-la-Jeune-Lorette (45 ans)</dd></div>
+  </dl>
+  <p style="margin-top:18px;margin-bottom:0">
+    <a class="btn-link" href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=sebastien&amp;oc=0&amp;p=stanislas+koska&amp;type=tree" target="_blank" rel="noopener noreferrer">Consulter la fiche de Stanislas Koska Sébastien sur Geneanet</a>
+  </p>
+</section>
+
+<!-- 2 -->
+<section id="naissance">
+  <h2><span class="num">2</span>Origines familiales et milieu de vie</h2>
+  <p>Stanislas Koska Sébastien voit le jour le <strong>23 juin 1799</strong> à Saint-Ambroise-de-la-Jeune-Lorette, au sein de la communauté huronne-wendate établie à Jeune-Lorette (Wendake). Il est le fils de <strong>Sébastien Sarenhes</strong> (vers 1749–1835) et de <strong>Marie Hotte</strong>, mariés en 1778 à la Jeune-Lorette.</p>
+  <p>Son père, Sébastien Sarenhes — petit-fils du Grand Chef Paul Tsa8enhohi et ancien élève du collège Dartmouth aux côtés de Louis Vincent Swantanan — figure parmi les signataires des pétitions communautaires de la fin du XVIII<sup>e</sup> siècle. Stanislas grandit ainsi dans un milieu où se conjuguent l’attachement aux traditions huronnes-wendates et l’adaptation économique aux réalités de la région de Québec au tournant du XIX<sup>e</sup> siècle.</p>
+
+  <div class="tree">
+    <div class="couple">
+      <div class="node">Sébastien Sarenhes<small>v. 1749–1835 &bull; Fils d’Étienne Eha8ennon</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Marie Hotte<small>Mariés en 1778, Jeune-Lorette</small></div>
+    </div>
+    <div class="vline"></div>
+    <div class="couple">
+      <div class="node main">Stanislas Koska Sébastien<small>1799–1845 &bull; Fondateur d’atelier (1826)</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Henriette Rodridet / Picard<small>1795–1879 &bull; Mariés le 27 oct. 1818</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="carriere">
+  <h2><span class="num">3</span>Fondation de l’atelier artisanal (1826)</h2>
+  <p>Au début du XIX<sup>e</sup> siècle, la fabrication d’objets traditionnels en bois, en écorce et en cuir constitue un pilier de l’économie familiale à la Jeune-Lorette. En <strong>1826</strong>, Stanislas Koska Sébastien franchit une étape déterminante en établissant son propre atelier artisanal.</p>
+
+  <ul class="timeline">
+    <li>
+      <span class="d">27 octobre 1818 — Mariage à la Jeune-Lorette</span> — Stanislas Koska Sébastien épouse <strong>Henriette Rodridet / Picard</strong> (1795–1879). Le couple s’établit à Saint-Ambroise-de-la-Jeune-Lorette, où naîtront leurs enfants entre 1820 et 1835.
+    </li>
+    <li>
+      <span class="d">1826 — Fondation de l’atelier familial</span> — Stanislas fonde un petit atelier spécialisé dans la fabrication de <strong>raquettes, de canots et de mocassins</strong>, mettant en valeur le savoir-faire traditionnel wendat et répondant à une demande croissante dans la région de Québec.
+    </li>
+    <li>
+      <span class="d">24 mars 1845 — Décès et transmission du savoir-faire</span> — Stanislas Koska Sébastien s’éteint à l’âge de 45 ans à Saint-Ambroise-de-la-Jeune-Lorette, où il est inhumé. Son fils aîné survivant, <strong>Maurice Sébastien (Agnolien)</strong>, alors âgé de 22 ans, assure la continuité de l’atelier et de l’exploitation agricole familiale.
+    </li>
+  </ul>
+
+  <div class="highlight">
+    <p><strong>Le berceau d’une dynastie d’artisans, de manufacturiers et de Grands Chefs.</strong> L’atelier fondé en 1826 par Stanislas Koska Sébastien est repris par son fils <strong>Maurice Sébastien (Agnolien)</strong> (Grand Chef de 1883 à 1896), puis transformé en une importante manufacture par son petit-fils <strong>Maurice Bastien (Sarenhes)</strong> dès 1878 (Grand Chef de 1909 à 1916), avant d’être dirigé par son arrière-petit-fils <strong>Ludger Bastien (Sarenhes)</strong> (Grand Chef de 1929 à 1935).</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="mariage">
+  <h2><span class="num">4</span>Mariage et descendance</h2>
+  <p>De son mariage célébré le <strong>27 octobre 1818</strong> avec <strong>Henriette Rodridet / Picard</strong> (1795–1879), Stanislas Koska Sébastien a eu six enfants recensés dans les archives généalogiques familiales : Natalie, Maurice (Agnolien), Rémi, Julie, Hermine et Stanislas.</p>
+
+  <table>
+    <thead>
+      <tr><th>Enfant</th><th>Dates</th><th>Conjoint(e) &amp; repères</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Enfant">Natalie Sébastien</td>
+        <td data-l="Dates">1820 – 1829</td>
+        <td data-l="Repères">Décédée à l’enfance à Saint-Ambroise-de-la-Jeune-Lorette (9 ans)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="Enfant">Maurice Sébastien (Agnolien)</td>
+        <td data-l="Dates">12 mars 1823 – 1896</td>
+        <td data-l="Repères">Marié à Marie Loubier (née 1824) &bull; Cultivateur, artisan et Grand Chef (1883–1896)</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Rémi Sébastien</td>
+        <td data-l="Dates">né en 1825</td>
+        <td data-l="Repères">Né à Saint-Ambroise-de-la-Jeune-Lorette</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Julie Sébastien</td>
+        <td data-l="Dates">née en 1829</td>
+        <td data-l="Repères">Mariée à Honoré Sioui</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Hermine Sébastien</td>
+        <td data-l="Dates">née en 1832</td>
+        <td data-l="Repères">Mariée à Moïse Picard</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Stanislas Sébastien</td>
+        <td data-l="Dates">1835 – 1857</td>
+        <td data-l="Repères">Marié à Marcelline Sioui &bull; Décédé à l’âge de 22 ans</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5 -->
+<section id="lignee">
+  <h2><span class="num">5</span>Lignée ancestrale</h2>
+  <p>Stanislas Koska Sébastien représente la quatrième génération de la descendance directe de <strong>Paul Tsa8enhohi</strong> (vers 1693–1774), grand chef des Hurons-Wendats, par son fils <strong>Étienne Eha8ennon</strong> et son petit-fils <strong>Sébastien Sarenhes</strong>.</p>
+
+  <table>
+    <thead>
+      <tr><th>Gén.</th><th>Ancêtre</th><th>Dates</th><th>Conjointe &amp; repères</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Gén.">1</td>
+        <td data-l="Ancêtre">Paul Tsa8enhohi</td>
+        <td data-l="Dates">v. 1693 – 1774</td>
+        <td data-l="Repères">Marie Josèphe Tsoendask8a &bull; Grand Chef des Hurons-Wendats (1693–1774)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">2</td>
+        <td data-l="Ancêtre">Étienne Eha8ennon</td>
+        <td data-l="Dates">v. 1715 – av. 1767</td>
+        <td data-l="Repères">Geneviève Andhechonniak (m. v. 1740, Jeune-Lorette)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">3</td>
+        <td data-l="Ancêtre">Sébastien Sarenhes</td>
+        <td data-l="Dates">v. 1749 – 1835</td>
+        <td data-l="Repères">Marie Hotte (m. 1778, Jeune-Lorette)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="Gén.">4</td>
+        <td data-l="Ancêtre">Stanislas Koska Sébastien</td>
+        <td data-l="Dates">1799 – 1845</td>
+        <td data-l="Repères">Henriette Rodridet / Picard (m. 1818) &bull; Fondateur d’atelier (1826)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">5</td>
+        <td data-l="Ancêtre">Maurice Sébastien (Agnolien)</td>
+        <td data-l="Dates">1823 – 1896</td>
+        <td data-l="Repères">Marie Loubier &bull; Cultivateur, artisan et Grand Chef (1883–1896)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">6</td>
+        <td data-l="Ancêtre">Maurice Bastien (Sarenhes)</td>
+        <td data-l="Dates">1855 – 1932</td>
+        <td data-l="Repères">Adélaïde Théberge &bull; Manufacturier &amp; Grand Chef (1909–1916)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 6 -->
+<section id="sources">
+  <h2><span class="num">6</span>Notes et sources</h2>
+  <p class="note">Notice établie à partir des archives généalogiques familiales (<em>Descendants de Paul Tsa8enhohi</em>), de l’arbre Geneanet et des sources biographiques historiques.</p>
+
+  <div class="srcgroup">
+    <h3>Généalogie et archives familiales</h3>
+    <ul class="src">
+      <li>Archives familiales : <em>Descendants de Paul Tsa8enhohi</em> (généalogie Sébastien / Bastien)</li>
+      <li>Geneanet : <a href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=sebastien&amp;oc=0&amp;p=stanislas+koska&amp;type=tree" target="_blank" rel="noopener noreferrer">Fiche de Stanislas Koska Sébastien (philsebastien_w)</a></li>
+    </ul>
+
+    <h3>Sources biographiques et historiques</h3>
+    <ul class="src">
+      <li>Dictionnaire biographique du Canada (Volume XVII, 1941–1950) : <a href="https://www.biographi.ca/fr/bio/bastien_ludger_17F.html" target="_blank" rel="noopener noreferrer">Notice biographique de Ludger Bastien (Sarenhes) — mention de l’atelier de raquettes, de canots et de mocassins fondé en 1826 par Stanislas Sébastien</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Page générée à partir des archives familiales <em>Descendants de Paul Tsa8enhohi</em> &bull;
+  <a href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=sebastien&amp;oc=0&amp;p=stanislas+koska&amp;type=tree" target="_blank" rel="noopener noreferrer">Arbre Geneanet</a>
+</footer>
+
+</body>
+</html>

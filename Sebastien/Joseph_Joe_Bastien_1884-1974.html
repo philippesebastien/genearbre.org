@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph « Joe » Bastien (1884–1974)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e7; --paper:#fffdf8; --ink:#2a2420; --muted:#6d6257;
+    --accent:#7a1f2b; --accent-2:#b08d4f; --line:#e3d9c6; --navy:#1f2c44;
+    --hl:#f3ead7;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.7}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:hover{color:var(--navy)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  /* Barre de navigation supérieure */
+  .topnav{background:var(--navy);color:#e9e2d2;font-size:14px}
+  .topnav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 20px}
+  .topnav a{color:#e9e2d2;text-decoration:none;border-bottom:1px solid transparent}
+  .topnav a:hover{border-bottom-color:var(--accent-2);color:#fff}
+
+  /* En-tête héroïque */
+  .hero{background:linear-gradient(160deg,#1f2c44 0%,#2d1a22 100%);color:#f4ecda;padding:64px 0 56px;text-align:center;border-bottom:4px solid var(--accent-2)}
+  .hero .gen{letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--accent-2);margin:0 0 14px}
+  .hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 10px}
+  .hero .dates{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,3.5vw,30px);color:var(--accent-2);margin:0 0 14px}
+  .hero .sub{font-style:italic;color:#d8cdb4;margin:0}
+
+  main{padding:36px 0 60px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:30px 34px;margin:0 0 26px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1.2;margin:0 0 16px;color:var(--navy);display:flex;gap:14px;align-items:baseline}
+  h2 .num{font-size:20px;color:var(--accent-2);font-weight:700;min-width:30px}
+  h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;margin:26px 0 8px;color:var(--accent)}
+  p{margin:0 0 14px}
+
+  /* Fiche d'identité */
+  .identity{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 0}
+  .identity div{padding:12px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+  .identity div:nth-child(2n){border-right:0}
+  .identity div:nth-last-child(-n+2){border-bottom:0}
+  .identity dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+  .identity dd{margin:0;font-size:16px;line-height:1.45}
+
+  .highlight{background:var(--hl);border-left:4px solid var(--accent);padding:16px 20px;margin:18px 0;border-radius:0 6px 6px 0}
+  .highlight p:last-child{margin-bottom:0}
+  .note{font-size:14.5px;color:var(--muted)}
+
+  /* Arbre généalogique */
+  .tree{display:flex;flex-direction:column;align-items:center;gap:0;margin:22px 0 6px;font-size:15px}
+  .node{background:#fff;border:1.5px solid var(--navy);border-radius:6px;padding:10px 16px;text-align:center;min-width:230px;max-width:100%}
+  .node small{display:block;color:var(--muted);font-size:13px}
+  .node.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .node.main small{color:#cfc6b0}
+  .node.sp{border-style:dashed;border-color:var(--accent-2)}
+  .vline{width:2px;height:20px;background:var(--navy)}
+  .couple{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .couple .amp{color:var(--accent);font-size:22px}
+
+  /* Tableaux */
+  table{width:100%;border-collapse:collapse;font-size:15.5px;margin:10px 0 6px}
+  th{background:var(--navy);color:#f4ecda;text-align:left;font-weight:500;padding:10px 12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr.highlight-row td{background:var(--hl);font-weight:600}
+
+  /* Chronologie */
+  .timeline{list-style:none;margin:18px 0 0;padding:0 0 0 22px;border-left:2px solid var(--accent-2)}
+  .timeline li{position:relative;margin:0 0 16px;padding-left:6px}
+  .timeline li::before{content:"";position:absolute;left:-30px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+  .timeline .d{font-weight:600;color:var(--navy)}
+
+  /* Bouton d'archive */
+  .btn-link{
+    display:inline-block;background:var(--navy);color:#f4ecda;text-decoration:none;
+    padding:9px 16px;border-radius:4px;font-size:14.5px;margin-top:6px;margin-right:8px;
+    border:1px solid var(--navy)
+  }
+  .btn-link:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* Sources */
+  ul.src{padding-left:20px;margin:6px 0 14px;font-size:14.5px}
+  ul.src li{margin-bottom:5px;overflow-wrap:anywhere}
+  .srcgroup{margin-top:22px;padding-top:6px;border-top:1px dashed var(--line)}
+  .srcgroup h3{font-size:20px;margin-top:12px}
+
+  /* Pied de page */
+  footer{background:var(--navy);color:#cfc6b0;text-align:center;padding:26px 20px;font-size:14px}
+  footer a{color:#e9e2d2}
+
+  @media (max-width:700px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    h2{font-size:27px}
+    .identity{grid-template-columns:1fr}
+    .identity div{border-right:0}
+    .identity div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+    .identity div:last-child{border-bottom:0}
+    table,thead,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;padding:6px 4px;background:#fff}
+    td{border:0;padding:5px 10px;text-align:left!important}
+    td[data-l]::before{content:attr(data-l) " : ";font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  }
+  @media print{.topnav{display:none} body{background:#fff} section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="genealogiesebastien.html">← Arbre Sébastien / Bastien</a>
+    <a href="Maurice_Bastien_1855-1932.html">Maurice (père)</a>
+    <a href="#fiche">Fiche</a>
+    <a href="#naissance">Origines &amp; famille</a>
+    <a href="#carriere">Carrière chez Holt Renfrew</a>
+    <a href="#unions">Unions &amp; descendance</a>
+    <a href="#lignee">Lignée ancestrale</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="gen">Archives Familiales &bull; Généalogie Sébastien / Bastien</p>
+    <h1>Joseph « Joe » Bastien</h1>
+    <p class="dates">22 décembre 1884 – 2 février 1974</p>
+    <p class="sub">Gérant (Manager) chez Holt, Renfrew &amp; Co. Ltd. à Québec — Fils de Maurice Bastien (Sarenhes) et d’Adélaïde Théberge</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="fiche">
+  <h2><span class="num">1</span>Fiche d’identité</h2>
+  <p>Joseph Bastien (baptisé <em>Joseph Isaac Philéas</em> le 23 décembre 1884 et connu sous le prénom de <strong>« Joe »</strong>) naît le 22 décembre 1884 à Saint-Ambroise-de-la-Jeune-Lorette (Loretteville), fils du manufacturier et Grand Chef <strong>Maurice Bastien (Sarenhes)</strong> (1855–1932) et d’<strong>Adélaïde Théberge</strong> (1853–1921). Il fait carrière à Québec comme <strong>gérant (Manager)</strong> chez <strong>Holt, Renfrew &amp; Co. Ltd.</strong> Il épouse en premières noces <strong>Irene Knight</strong> le 8 mars 1910 (dont il a au moins trois enfants : <strong>Maurice</strong>, <strong>Harold</strong> et <strong>Irene</strong>), puis épouse en secondes noces <strong>Bérangère Gagnon</strong> le 23 avril 1956 à Québec. Il décède le 2 février 1974 à Loretteville, à l’âge de 89 ans.</p>
+  <dl class="identity">
+    <div><dt>Nom complet</dt><dd>Joseph « Joe » Bastien (baptisé Joseph Isaac Philéas)</dd></div>
+    <div><dt>Naissance &amp; baptême</dt><dd>Né le 22 déc. 1884, baptisé le 23 déc. 1884 à Saint-Ambroise-de-la-Jeune-Lorette</dd></div>
+    <div><dt>1<sup>re</sup> union</dt><dd>Irene Knight (née en 1884), mariés le 8 mars 1910 (Québec, Saint-Jean-Baptiste)</dd></div>
+    <div><dt>2<sup>e</sup> union</dt><dd>Bérangère Gagnon, mariés le 23 avril 1956 à Québec</dd></div>
+    <div><dt>Enfants connus</dt><dd>Au moins 3 enfants (avec Irene Knight) : Maurice, Harold et Irene Bastien</dd></div>
+    <div><dt>Profession</dt><dd>Gérant (Manager) chez <em>Holt, Renfrew &amp; Co. Ltd.</em>, Québec</dd></div>
+    <div><dt>Parents</dt><dd>Maurice Bastien (Sarenhes, 1855–1932) &amp; Adélaïde Théberge (1853–1921)</dd></div>
+    <div><dt>Décès</dt><dd>2 février 1974 à Loretteville, Québec (89 ans)</dd></div>
+  </dl>
+  <p style="margin-top:18px;margin-bottom:0">
+    <a class="btn-link" href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=bastien&amp;oc=0&amp;p=joseph&amp;type=tree" target="_blank" rel="noopener noreferrer">Fiche Geneanet (philsebastien_w)</a>
+    <a class="btn-link" href="https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1884693&amp;partID=1884694" target="_blank" rel="noopener noreferrer">Fiche NosOrigines (n<sup>o</sup> 1884693)</a>
+  </p>
+</section>
+
+<!-- 2 -->
+<section id="naissance">
+  <h2><span class="num">2</span>Origines familiales et milieu de vie</h2>
+  <p>Joseph « Joe » Bastien voit le jour le <strong>22 décembre 1884</strong> à Saint-Ambroise-de-la-Jeune-Lorette et est baptisé le lendemain sous les prénoms de <em>Joseph Isaac Philéas</em> (parrain : Wilfrid Picard, cousin ; marraine : Clara Bertrand, cousine). Il est le fils de <strong>Maurice Bastien (Sarenhes)</strong> (1855–1932), manufacturier de raquettes et de mocassins et Grand Chef des Hurons-Wendats (1909–1916), et d’<strong>Adélaïde Théberge</strong> (1853–1921).</p>
+  <p>Élevé au cœur d’un foyer étroitement associé au commerce des fourrures, du cuir et des articles d’hiver de haute qualité, Joseph Bastien met à profit cette expertise dans le grand commerce de Québec.</p>
+
+  <div class="tree">
+    <div class="couple">
+      <div class="node">Maurice Bastien (Sarenhes)<small>1855–1932 &bull; Manufacturier &amp; Grand Chef (1909–1916)</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Adélaïde Théberge<small>1853–1921</small></div>
+    </div>
+    <div class="vline"></div>
+    <div class="couple">
+      <div class="node main">Joseph « Joe » Bastien<small>1884–1974 &bull; Manager chez Holt Renfrew</small></div>
+    </div>
+    <div class="vline"></div>
+    <div class="couple">
+      <div class="node sp">Irene Knight<small>1884 &bull; m. 8 mars 1910 (Québec)</small></div>
+      <span class="amp">&bull;</span>
+      <div class="node sp">Bérangère Gagnon<small>m. 23 avril 1956 (Québec)</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="carriere">
+  <h2><span class="num">3</span>Carrière chez Holt, Renfrew &amp; Co. Ltd.</h2>
+  <p>Alors que plusieurs de ses frères poursuivent le développement des manufactures de Wendake, Joseph « Joe » Bastien s’illustre à Québec au sein de la maison <strong>Holt, Renfrew &amp; Co. Ltd.</strong>, célèbre institution canadienne spécialisée dans les fourrures de luxe, la chapellerie, les vêtements et les articles d’hiver haut de gamme.</p>
+
+  <ul class="timeline">
+    <li>
+      <span class="d">22–23 décembre 1884 — Naissance et baptême à Jeune-Lorette</span> — Fils de Maurice Bastien et d’Adélaïde Théberge, il est baptisé <em>Joseph Isaac Philéas</em> au lendemain de sa naissance à Saint-Ambroise-de-la-Jeune-Lorette.
+    </li>
+    <li>
+      <span class="d">8 mars 1910 — Mariage avec Irene Knight</span> — Il épouse <strong>Irene Knight</strong> (née en 1884, fille de Charles James Knight et d’Elisabeth Patton) à la paroisse Saint-Jean-Baptiste de Québec. De cette union naissent au moins trois enfants : <strong>Maurice</strong>, <strong>Harold</strong> et <strong>Irene Bastien</strong>.
+    </li>
+    <li>
+      <span class="d">Gérant (Manager) chez Holt Renfrew à Québec</span> — Il accède au poste de <strong>gérant (Manager)</strong> au sein de l’établissement <em>Holt, Renfrew &amp; Co. Ltd.</em> de Québec, maison historiquement liée aux produits autochtones et aux fourrures depuis le XIX<sup>e</sup> siècle.
+    </li>
+    <li>
+      <span class="d">23 avril 1956 — Mariage avec Bérangère Gagnon</span> — Plus tard dans sa vie, il épouse en secondes noces <strong>Bérangère Gagnon</strong> à Québec.
+    </li>
+    <li>
+      <span class="d">2 février 1974 — Décès à Loretteville</span> — Joseph « Joe » Bastien s’éteint à Loretteville le 2 février 1974, à l’âge de 89 ans.
+    </li>
+  </ul>
+
+  <div class="highlight">
+    <p><strong>Entre Wendake et la maison Holt Renfrew de Québec.</strong> Depuis sa fondation à Québec en 1837 (rue Buade, puis rue Saint-Jean), la maison <em>Holt, Renfrew &amp; Co.</em> entretenait des liens commerciaux privilégiés avec les artisans et manufacturiers hurons-wendats de Jeune-Lorette pour les mocassins, raquettes et ouvrages de fourrure. La carrière de gérant de Joseph « Joe » Bastien chez Holt Renfrew s’inscrit directement dans cette passerelle historique entre le savoir-faire de sa famille et le grand commerce québécois.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="unions">
+  <h2><span class="num">4</span>Unions, descendance et fratrie</h2>
+  <p>Joseph « Joe » Bastien contracte deux mariages à Québec : d’abord le <strong>8 mars 1910</strong> (paroisse Saint-Jean-Baptiste) avec <strong>Irene Knight</strong> (née en 1884), puis le <strong>23 avril 1956</strong> avec <strong>Bérangère Gagnon</strong>.</p>
+
+  <h3>Descendance connue (avec Irene Knight)</h3>
+  <p>Joseph Bastien et Irene Knight ont eu au moins trois enfants : <strong>Maurice</strong>, <strong>Harold</strong> et <strong>Irene Bastien</strong>.</p>
+  <table>
+    <thead>
+      <tr><th>Enfant</th><th>Repères</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Enfant">Maurice Bastien</td>
+        <td data-l="Repères">Fils de Joseph Bastien et Irene Knight</td>
+        <td data-l="Notes">Enfant issu du premier mariage (8 mars 1910)</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Harold Bastien</td>
+        <td data-l="Repères">18 sept. 1915 – 29 sept. 1973</td>
+        <td data-l="Notes">Marié à Pauline Lamarre &bull; Fils de Joseph Bastien et Irene Knight</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Irene Bastien</td>
+        <td data-l="Repères">Fille de Joseph Bastien et Irene Knight</td>
+        <td data-l="Notes">Enfant issue du premier mariage (8 mars 1910)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Fratrie marquante (enfants de Maurice Bastien et Adélaïde Théberge)</h3>
+  <table>
+    <thead>
+      <tr><th>Membre de la fratrie</th><th>Repères</th><th>Rôle &amp; parcours</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Nom">Ludger Bastien (Sarenhes)</td>
+        <td data-l="Repères">1879 – 1948</td>
+        <td data-l="Parcours">Grand Chef des Hurons-Wendats, manufacturier et député de Québec à l’Assemblée législative</td>
+      </tr>
+      <tr>
+        <td data-l="Nom">Armand Bastien</td>
+        <td data-l="Repères">Fils de Maurice &amp; Adélaïde</td>
+        <td data-l="Parcours">Manufacturier à Wendake</td>
+      </tr>
+      <tr>
+        <td data-l="Nom">Alexandre Bastien</td>
+        <td data-l="Repères">Fils de Maurice &amp; Adélaïde</td>
+        <td data-l="Parcours">Entrepreneur et manufacturier de la branche Bastien</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="Nom">Joseph « Joe » Bastien</td>
+        <td data-l="Repères">22 déc. 1884 – 2 févr. 1974</td>
+        <td data-l="Parcours">m. 1910 Irene Knight &bull; m. 1956 Bérangère Gagnon &bull; Gérant chez <em>Holt, Renfrew &amp; Co. Ltd.</em> à Québec</td>
+      </tr>
+      <tr>
+        <td data-l="Nom">Cyrille Bastien</td>
+        <td data-l="Repères">1890 – 1977</td>
+        <td data-l="Parcours">Marié à Valéda Falardeau &bull; Cofondateur de la <em>Bastien Brothers Company</em> (1920)</td>
+      </tr>
+      <tr>
+        <td data-l="Nom">Maurice Bastien (jr)</td>
+        <td data-l="Repères">Fils de Maurice &amp; Adélaïde</td>
+        <td data-l="Parcours">Cofondateur de la <em>Bastien Brothers Company</em> avec son frère Cyrille (1920)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5 -->
+<section id="lignee">
+  <h2><span class="num">5</span>Lignée ancestrale</h2>
+  <p>Joseph « Joe » Bastien représente la septième génération de la descendance directe de <strong>Paul Tsa8enhohi</strong> (vers 1693–1774), grand chef des Hurons-Wendats, reliant les chefs historiques de la Jeune-Lorette aux grandes figures entrepreneuriales et commerciales des XIX<sup>e</sup> et XX<sup>e</sup> siècles.</p>
+
+  <table>
+    <thead>
+      <tr><th>Gén.</th><th>Ancêtre</th><th>Dates</th><th>Conjointe &amp; repères</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Gén.">1</td>
+        <td data-l="Ancêtre">Paul Tsa8enhohi</td>
+        <td data-l="Dates">v. 1693 – 1774</td>
+        <td data-l="Repères">Marie Josèphe Tsoendask8a &bull; Grand Chef des Hurons-Wendats (1693–1774)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">2</td>
+        <td data-l="Ancêtre">Étienne Eha8ennon</td>
+        <td data-l="Dates">v. 1715 – av. 1767</td>
+        <td data-l="Repères">Geneviève Andhechonniak (m. v. 1740, Jeune-Lorette)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">3</td>
+        <td data-l="Ancêtre">Sébastien Sarenhes</td>
+        <td data-l="Dates">v. 1749 – 1835</td>
+        <td data-l="Repères">Marie Hotte (m. 1778, Jeune-Lorette)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">4</td>
+        <td data-l="Ancêtre">Stanislas Koska Sébastien</td>
+        <td data-l="Dates">1799 – 1845</td>
+        <td data-l="Repères">Henriette Rodridet / Picard (m. 1818) &bull; Fondateur d’atelier (1826)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">5</td>
+        <td data-l="Ancêtre">Maurice Sébastien (Agnolien)</td>
+        <td data-l="Dates">1823 – 1896</td>
+        <td data-l="Repères">Marie Loubier &bull; Cultivateur, artisan et Grand Chef (1883–1896)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">6</td>
+        <td data-l="Ancêtre">Maurice Bastien (Sarenhes)</td>
+        <td data-l="Dates">1855 – 1932</td>
+        <td data-l="Repères">Adélaïde Théberge &bull; Manufacturier &amp; Grand Chef (1909–1916)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="Gén.">7</td>
+        <td data-l="Ancêtre">Joseph « Joe » Bastien</td>
+        <td data-l="Dates">1884 – 1974</td>
+        <td data-l="Repères">m. 1910 Irene Knight &bull; m. 1956 Bérangère Gagnon &bull; Gérant chez <em>Holt, Renfrew &amp; Co. Ltd.</em>, Québec</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 6 -->
+<section id="sources">
+  <h2><span class="num">6</span>Notes et sources</h2>
+  <p class="note">Notice établie à partir des archives généalogiques familiales (<em>Descendants de Paul Tsa8enhohi</em>), des registres et bases généalogiques québécoises et des sources historiques relatives à la famille Bastien et à la maison Holt Renfrew de Québec.</p>
+
+  <div class="srcgroup">
+    <h3>Généalogie et archives familiales</h3>
+    <ul class="src">
+      <li>Archives familiales : <em>Descendants de Paul Tsa8enhohi</em> (généalogie Sébastien / Bastien)</li>
+      <li>Geneanet : <a href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=bastien&amp;oc=0&amp;p=joseph&amp;type=tree" target="_blank" rel="noopener noreferrer">Fiche de Joseph Bastien (philsebastien_w)</a></li>
+      <li>NosOrigines (fiche n<sup>o</sup> 1884693) : <a href="https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?pid=1884693&amp;partID=1884694" target="_blank" rel="noopener noreferrer">Joseph Bastien &amp; Irene Knight (mariage du 8 mars 1910 à Québec, Saint-Jean-Baptiste ; mariage avec Bérangère Gagnon le 23 avril 1956 à Québec ; baptême et décès)</a></li>
+    </ul>
+
+    <h3>Sources historiques et contextuelles</h3>
+    <ul class="src">
+      <li>Dictionnaire biographique du Canada (Volume XVII, 1941–1950) : <a href="https://www.biographi.ca/fr/bio/bastien_ludger_17F.html" target="_blank" rel="noopener noreferrer">Notice biographique de Ludger Bastien (Sarenhes) — contexte familial de Maurice Bastien et Adélaïde Théberge</a></li>
+      <li>Archives et annuaires commerciaux de la ville de Québec : <em>Holt, Renfrew &amp; Co. Ltd.</em> — mentions professionnelles de Joseph « Joe » Bastien</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Page générée à partir des archives familiales <em>Descendants de Paul Tsa8enhohi</em> &bull;
+  <a href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=bastien&amp;oc=0&amp;p=joseph&amp;type=tree" target="_blank" rel="noopener noreferrer">Arbre Geneanet</a>
+</footer>
+
+</body>
+</html>

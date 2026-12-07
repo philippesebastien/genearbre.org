@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyrille Bastien (1890–1977)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f6f1e7; --paper:#fffdf8; --ink:#2a2420; --muted:#6d6257;
+    --accent:#7a1f2b; --accent-2:#b08d4f; --line:#e3d9c6; --navy:#1f2c44;
+    --hl:#f3ead7;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.7}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:hover{color:var(--navy)}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+  /* Barre de navigation supérieure */
+  .topnav{background:var(--navy);color:#e9e2d2;font-size:14px}
+  .topnav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;padding:12px 20px}
+  .topnav a{color:#e9e2d2;text-decoration:none;border-bottom:1px solid transparent}
+  .topnav a:hover{border-bottom-color:var(--accent-2);color:#fff}
+
+  /* En-tête héroïque */
+  .hero{background:linear-gradient(160deg,#1f2c44 0%,#2d1a22 100%);color:#f4ecda;padding:64px 0 56px;text-align:center;border-bottom:4px solid var(--accent-2)}
+  .hero .gen{letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:var(--accent-2);margin:0 0 14px}
+  .hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 10px}
+  .hero .dates{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,3.5vw,30px);color:var(--accent-2);margin:0 0 14px}
+  .hero .sub{font-style:italic;color:#d8cdb4;margin:0}
+
+  main{padding:36px 0 60px}
+  section{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:30px 34px;margin:0 0 26px;box-shadow:0 1px 0 rgba(0,0,0,.03)}
+  h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:32px;line-height:1.2;margin:0 0 16px;color:var(--navy);display:flex;gap:14px;align-items:baseline}
+  h2 .num{font-size:20px;color:var(--accent-2);font-weight:700;min-width:30px}
+  h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;margin:26px 0 8px;color:var(--accent)}
+  p{margin:0 0 14px}
+
+  /* Fiche d'identité */
+  .identity{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 0}
+  .identity div{padding:12px 16px;border-bottom:1px solid var(--line);border-right:1px solid var(--line)}
+  .identity div:nth-child(2n){border-right:0}
+  .identity div:nth-last-child(-n+2){border-bottom:0}
+  .identity dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+  .identity dd{margin:0;font-size:16px;line-height:1.45}
+
+  .highlight{background:var(--hl);border-left:4px solid var(--accent);padding:16px 20px;margin:18px 0;border-radius:0 6px 6px 0}
+  .highlight p:last-child{margin-bottom:0}
+  .note{font-size:14.5px;color:var(--muted)}
+
+  /* Arbre généalogique */
+  .tree{display:flex;flex-direction:column;align-items:center;gap:0;margin:22px 0 6px;font-size:15px}
+  .node{background:#fff;border:1.5px solid var(--navy);border-radius:6px;padding:10px 16px;text-align:center;min-width:230px;max-width:100%}
+  .node small{display:block;color:var(--muted);font-size:13px}
+  .node.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .node.main small{color:#cfc6b0}
+  .node.sp{border-style:dashed;border-color:var(--accent-2)}
+  .vline{width:2px;height:20px;background:var(--navy)}
+  .couple{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center}
+  .couple .amp{color:var(--accent);font-size:22px}
+
+  /* Tableaux */
+  table{width:100%;border-collapse:collapse;font-size:15.5px;margin:10px 0 6px}
+  th{background:var(--navy);color:#f4ecda;text-align:left;font-weight:500;padding:10px 12px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  tr.highlight-row td{background:var(--hl);font-weight:600}
+
+  /* Chronologie */
+  .timeline{list-style:none;margin:18px 0 0;padding:0 0 0 22px;border-left:2px solid var(--accent-2)}
+  .timeline li{position:relative;margin:0 0 16px;padding-left:6px}
+  .timeline li::before{content:"";position:absolute;left:-30px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+  .timeline .d{font-weight:600;color:var(--navy)}
+
+  /* Bouton d'archive */
+  .btn-link{
+    display:inline-block;background:var(--navy);color:#f4ecda;text-decoration:none;
+    padding:9px 16px;border-radius:4px;font-size:14.5px;margin-top:6px;
+    border:1px solid var(--navy)
+  }
+  .btn-link:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+
+  /* Sources */
+  ul.src{padding-left:20px;margin:6px 0 14px;font-size:14.5px}
+  ul.src li{margin-bottom:5px;overflow-wrap:anywhere}
+  .srcgroup{margin-top:22px;padding-top:6px;border-top:1px dashed var(--line)}
+  .srcgroup h3{font-size:20px;margin-top:12px}
+
+  /* Pied de page */
+  footer{background:var(--navy);color:#cfc6b0;text-align:center;padding:26px 20px;font-size:14px}
+  footer a{color:#e9e2d2}
+
+  @media (max-width:700px){
+    body{font-size:16px}
+    section{padding:22px 18px}
+    h2{font-size:27px}
+    .identity{grid-template-columns:1fr}
+    .identity div{border-right:0}
+    .identity div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+    .identity div:last-child{border-bottom:0}
+    table,thead,tbody,tr,td{display:block}
+    thead{display:none}
+    tr{border:1px solid var(--line);border-radius:6px;margin-bottom:12px;padding:6px 4px;background:#fff}
+    td{border:0;padding:5px 10px;text-align:left!important}
+    td[data-l]::before{content:attr(data-l) " : ";font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  }
+  @media print{.topnav{display:none} body{background:#fff} section{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="wrap">
+    <a href="genealogiesebastien.html">← Arbre Sébastien / Bastien</a>
+    <a href="Maurice_Bastien_1855-1932.html">Maurice (père)</a>
+    <a href="#fiche">Fiche</a>
+    <a href="#naissance">Origines &amp; fratrie</a>
+    <a href="#carriere">Manufacture &amp; entreprise</a>
+    <a href="#mariage">Mariage &amp; descendance</a>
+    <a href="#lignee">Lignée ancestrale</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="gen">Archives Familiales &bull; Généalogie Sébastien / Bastien</p>
+    <h1>Cyrille Bastien</h1>
+    <p class="dates">9 novembre 1890 – 1977</p>
+    <p class="sub">Manufacturier et entrepreneur de Wendake — Cofondateur de la Bastien Brothers Company (1920), perpétuant la tradition des raquettes et mocassins</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- 1 -->
+<section id="fiche">
+  <h2><span class="num">1</span>Fiche d’identité</h2>
+  <p>Cyrille Bastien naît le 9 novembre 1890 à Saint-Ambroise-de-la-Jeune-Lorette (Loretteville / Wendake), fils du manufacturier et Grand Chef <strong>Maurice Bastien (Sarenhes)</strong> et d’<strong>Adélaïde Théberge</strong>. Formé au cœur de l’industrie familiale de la chaussure, des raquettes et des mocassins de Jeune-Lorette, il s’associe en <strong>1920</strong> avec son frère Maurice Bastien fils pour fonder la <strong>Bastien Brothers Company</strong>. Il épouse <strong>Valéda Falardeau</strong> (1893–1954) et décède en 1977, à l’âge de 86 ans.</p>
+  <dl class="identity">
+    <div><dt>Naissance &amp; baptême</dt><dd>9 novembre 1890, Saint-Ambroise-de-la-Jeune-Lorette (Loretteville)</dd></div>
+    <div><dt>Lignée</dt><dd>7<sup>e</sup> génération issue du Grand Chef Paul Tsa8enhohi</dd></div>
+    <div><dt>Parents</dt><dd>Maurice Bastien (Sarenhes, 1855–1932) &amp; Adélaïde Théberge (1853–1920)</dd></div>
+    <div><dt>Conjointe</dt><dd>Valéda Falardeau (1893–1954), mariés en 1921</dd></div>
+    <div><dt>Activité</dt><dd>Manufacturier et entrepreneur (raquettes, mocassins et articles en cuir)</dd></div>
+    <div><dt>Entreprise marquante</dt><dd>Cofondateur de la <em>Bastien Brothers Company</em> (1920) avec Maurice Bastien jr</dd></div>
+    <div><dt>Descendance</dt><dd>Roland, Louisette, François, Marguerite, Céline, Yolande, Hélène, Diane</dd></div>
+    <div><dt>Décès</dt><dd>1977 à Wendake / Loretteville (86 ans)</dd></div>
+  </dl>
+  <p style="margin-top:18px;margin-bottom:0">
+    <a class="btn-link" href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=bastien&amp;oc=0&amp;p=cyrille&amp;type=tree" target="_blank" rel="noopener noreferrer">Consulter la fiche de Cyrille Bastien sur Geneanet</a>
+  </p>
+</section>
+
+<!-- 2 -->
+<section id="naissance">
+  <h2><span class="num">2</span>Origines familiales et fratrie</h2>
+  <p>Cyrille Bastien voit le jour le <strong>9 novembre 1890</strong> à Saint-Ambroise-de-la-Jeune-Lorette (baptisé au registre B-168), au sein d’une des familles les plus influentes de la communauté huronne-wendate de Wendake. Il est l’un des quatorze enfants de <strong>Maurice Bastien (Sarenhes)</strong> (1855–1932), manufacturier et Grand Chef de 1909 à 1916, et d’<strong>Adélaïde Théberge</strong> (1853–1920).</p>
+  <p>Il grandit entouré d’une nombreuse fratrie comprenant notamment <strong>Ludger</strong> (Grand Chef de 1929 à 1935 et député provincial), <strong>Armand</strong>, <strong>Ernest</strong>, <strong>Joseph</strong>, <strong>Gazoli</strong>, <strong>Alexandre</strong>, <strong>Maurice</strong> et <strong>Marie-Louise</strong>. Dès son jeune âge, Cyrille évolue au rythme des ateliers et manufactures fondés par ses ancêtres à la Jeune-Lorette.</p>
+
+  <div class="tree">
+    <div class="couple">
+      <div class="node">Maurice Bastien (Sarenhes)<small>1855–1932 &bull; Manufacturier &amp; Grand Chef</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Adélaïde Théberge<small>1853–1920</small></div>
+    </div>
+    <div class="vline"></div>
+    <div class="couple">
+      <div class="node main">Cyrille Bastien<small>1890–1977 &bull; Cofondateur Bastien Brothers (1920)</small></div>
+      <span class="amp">&amp;</span>
+      <div class="node sp">Valéda Falardeau<small>1893–1954 &bull; Mariés en 1921</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="carriere">
+  <h2><span class="num">3</span>Manufacture et essor industriel (Bastien Brothers)</h2>
+  <p>Héritier du savoir-faire artisanal amorcé en 1826 par son arrière-grand-père Stanislas Koska Sébastien, poursuivi par son grand-père Maurice Sébastien (Agnolien) et industrialisé par son père Maurice Bastien (Sarenhes) dès 1878, Cyrille Bastien s’engage à son tour dans le développement manufacturier de Wendake.</p>
+
+  <ul class="timeline">
+    <li>
+      <span class="d">1920 — Fondation de la Bastien Brothers Company</span> — Cyrille Bastien s’associe avec son frère <strong>Maurice Bastien junior</strong> pour fonder la <em>Bastien Brothers Company</em>, une entreprise dédiée à la fabrication et à la commercialisation de raquettes, de mocassins et de chaussons traditionnels en cuir.
+    </li>
+    <li>
+      <span class="d">1921 — Mariage et établissement à Wendake</span> — Cyrille épouse <strong>Valéda Falardeau</strong> (1893–1954), avec qui il fonde un foyer nombreux à Wendake (Village des Hurons), où il possède également des terrains familiaux.
+    </li>
+    <li>
+      <span class="d">Transmission entrepreneuriale (1972)</span> — La passion et l’expertise de Cyrille Bastien pour la confection de raquettes et de mocassins inspirent directement la génération suivante : en <strong>1972</strong>, son fils aîné <strong>Roland Bastien</strong> fonde sa propre manufacture à Wendake, à l’origine de l’entreprise <em>Bastien Industries</em>.
+    </li>
+  </ul>
+
+  <div class="highlight">
+    <p><strong>La quatrième génération d’entrepreneurs du cuir et de la raquette.</strong> Par la création de la <em>Bastien Brothers Company</em> en 1920, Cyrille Bastien assure la transition entre les manufactures familiales du tournant du XX<sup>e</sup> siècle et l’industrie moderne de Wendake, perpétuant une lignée ininterrompue d’artisans et de manufacturiers depuis 1826.</p>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="mariage">
+  <h2><span class="num">4</span>Mariage et descendance</h2>
+  <p>De son union célébrée en <strong>1921</strong> avec <strong>Valéda Falardeau</strong> (1893–1954), Cyrille Bastien a eu huit enfants recensés dans la généalogie familiale : Roland, Louisette, François, Marguerite, Céline, Yolande, Hélène et Diane.</p>
+
+  <table>
+    <thead>
+      <tr><th>Enfant</th><th>Dates</th><th>Repères familiaux</th></tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-row">
+        <td data-l="Enfant">Roland Bastien</td>
+        <td data-l="Dates">1919 – 2003</td>
+        <td data-l="Repères">Fondateur d’une manufacture de mocassins et raquettes à Wendake (1972)</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Louisette Bastien</td>
+        <td data-l="Dates">née v. 1923</td>
+        <td data-l="Repères">Résidente de Wendake</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">François Bastien</td>
+        <td data-l="Dates">—</td>
+        <td data-l="Repères">Fils de Cyrille Bastien et Valéda Falardeau</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Marguerite Bastien</td>
+        <td data-l="Dates">—</td>
+        <td data-l="Repères">Fille de Cyrille Bastien et Valéda Falardeau</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Céline Bastien</td>
+        <td data-l="Dates">—</td>
+        <td data-l="Repères">Fille de Cyrille Bastien et Valéda Falardeau</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Yolande Bastien</td>
+        <td data-l="Dates">—</td>
+        <td data-l="Repères">Fille de Cyrille Bastien et Valéda Falardeau</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Hélène Bastien</td>
+        <td data-l="Dates">—</td>
+        <td data-l="Repères">Fille de Cyrille Bastien et Valéda Falardeau</td>
+      </tr>
+      <tr>
+        <td data-l="Enfant">Diane Bastien</td>
+        <td data-l="Dates">—</td>
+        <td data-l="Repères">Fille de Cyrille Bastien et Valéda Falardeau</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 5 -->
+<section id="lignee">
+  <h2><span class="num">5</span>Lignée ancestrale</h2>
+  <p>Cyrille Bastien représente la septième génération de la descendance directe de <strong>Paul Tsa8enhohi</strong> (vers 1693–1774), grand chef des Hurons-Wendats, reliant les chefs historiques de la Jeune-Lorette aux grands manufacturiers de Wendake au XX<sup>e</sup> siècle.</p>
+
+  <table>
+    <thead>
+      <tr><th>Gén.</th><th>Ancêtre</th><th>Dates</th><th>Conjointe &amp; repères</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-l="Gén.">1</td>
+        <td data-l="Ancêtre">Paul Tsa8enhohi</td>
+        <td data-l="Dates">v. 1693 – 1774</td>
+        <td data-l="Repères">Marie Josèphe Tsoendask8a &bull; Grand Chef des Hurons-Wendats (1693–1774)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">2</td>
+        <td data-l="Ancêtre">Étienne Eha8ennon</td>
+        <td data-l="Dates">v. 1715 – av. 1767</td>
+        <td data-l="Repères">Geneviève Andhechonniak (m. v. 1740, Jeune-Lorette)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">3</td>
+        <td data-l="Ancêtre">Sébastien Sarenhes</td>
+        <td data-l="Dates">v. 1749 – 1835</td>
+        <td data-l="Repères">Marie Hotte (m. 1778, Jeune-Lorette)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">4</td>
+        <td data-l="Ancêtre">Stanislas Koska Sébastien</td>
+        <td data-l="Dates">1799 – 1845</td>
+        <td data-l="Repères">Henriette Rodridet / Picard (m. 1818) &bull; Fondateur d’atelier (1826)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">5</td>
+        <td data-l="Ancêtre">Maurice Sébastien (Agnolien)</td>
+        <td data-l="Dates">1823 – 1896</td>
+        <td data-l="Repères">Marie Loubier &bull; Cultivateur, artisan et Grand Chef (1883–1896)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">6</td>
+        <td data-l="Ancêtre">Maurice Bastien (Sarenhes)</td>
+        <td data-l="Dates">1855 – 1932</td>
+        <td data-l="Repères">Adélaïde Théberge &bull; Manufacturier &amp; Grand Chef (1909–1916)</td>
+      </tr>
+      <tr class="highlight-row">
+        <td data-l="Gén.">7</td>
+        <td data-l="Ancêtre">Cyrille Bastien</td>
+        <td data-l="Dates">1890 – 1977</td>
+        <td data-l="Repères">Valéda Falardeau &bull; Cofondateur de la <em>Bastien Brothers Company</em> (1920)</td>
+      </tr>
+      <tr>
+        <td data-l="Gén.">8</td>
+        <td data-l="Ancêtre">Roland Bastien</td>
+        <td data-l="Dates">1919 – 2003</td>
+        <td data-l="Repères">Manufacturier à Wendake (fondation en 1972)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 6 -->
+<section id="sources">
+  <h2><span class="num">6</span>Notes et sources</h2>
+  <p class="note">Notice établie à partir des archives généalogiques familiales (<em>Descendants de Paul Tsa8enhohi</em>), de l’arbre Geneanet et des sources historiques sur l’industrie de Wendake.</p>
+
+  <div class="srcgroup">
+    <h3>Généalogie et archives familiales</h3>
+    <ul class="src">
+      <li>Archives familiales : <em>Descendants de Paul Tsa8enhohi</em> (généalogie Sébastien / Bastien)</li>
+      <li>Geneanet : <a href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=bastien&amp;oc=0&amp;p=cyrille&amp;type=tree" target="_blank" rel="noopener noreferrer">Fiche de Cyrille Bastien (philsebastien_w)</a></li>
+    </ul>
+
+    <h3>Sources biographiques et historiques</h3>
+    <ul class="src">
+      <li>Musée McCord Stewart — EncycloModeQC : <a href="https://encyclomodeqc.musee-mccord-stewart.ca/fr/fiche/bastien-industries/" target="_blank" rel="noopener noreferrer">Bastien Industries — fondation de la Bastien Brothers Company en 1920 par Maurice Bastien Junior et Cyrille Bastien</a></li>
+      <li>Bastien Industries (Wendake) : <a href="https://bastienindustries.ca/pages/histoire" target="_blank" rel="noopener noreferrer">Histoire — héritage de Cyrille Bastien et fondation de la manufacture de Roland Bastien en 1972</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Page générée à partir des archives familiales <em>Descendants de Paul Tsa8enhohi</em> &bull;
+  <a href="https://gw.geneanet.org/philsebastien_w?lang=fr&amp;n=bastien&amp;oc=0&amp;p=cyrille&amp;type=tree" target="_blank" rel="noopener noreferrer">Arbre Geneanet</a>
+</footer>
+
+</body>
+</html>
