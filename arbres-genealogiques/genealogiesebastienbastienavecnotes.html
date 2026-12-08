@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Descendance de Paul Tsa8enhohi — Généalogie Huronne-Wendate (1693 – Aujourd'hui)</title>
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <style>
+    :root {
+      --bg-page: #f5f3ef;
+      --bg-card: #ffffff;
+      --bg-header: #1e352f;
+      --accent-primary: #2c5e4f;
+      --accent-gold: #b68b40;
+      --accent-crimson: #9b2c2c;
+      --text-main: #1f2933;
+      --text-muted: #52606d;
+      --border-soft: #d9e2ec;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* En-tête */
+    header {
+      background: linear-gradient(135deg, #162924 0%, #24463d 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 3px solid var(--accent-gold);
+      z-index: 20;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .title-block p {
+      margin: 3px 0 0;
+      font-size: 0.82rem;
+      color: #d9e6e2;
+    }
+
+    /* Barre d'outils */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box input {
+      padding: 7px 12px 7px 32px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 0.88rem;
+      width: 240px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-box input::placeholder { color: #cbd5e1; }
+    .search-box input:focus {
+      background: #fff;
+      color: var(--text-main);
+      border-color: var(--accent-gold);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      font-size: 0.85rem;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    button.ctrl-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 6px;
+      padding: 7px 11px;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    button.ctrl-btn:hover {
+      background: rgba(255,255,255,0.26);
+    }
+
+    button.ctrl-btn.active {
+      background: var(--accent-gold);
+      color: #162924;
+      font-weight: 600;
+      border-color: var(--accent-gold);
+    }
+
+    /* Légende */
+    .legend-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border-soft);
+      padding: 6px 24px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 15;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .dot-chief { background: #fef3c7; border: 2px solid #b68b40; }
+    .dot-note  { background: #e6f4ea; border: 2px solid #2c5e4f; }
+    .dot-match { background: #fee2e2; border: 2px solid #dc2626; }
+
+    /* Conteneur principal */
+    .workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #chart-viewport {
+      flex: 1;
+      overflow: auto;
+      padding: 32px;
+      cursor: grab;
+      background-image: radial-gradient(#d6d3cd 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    #chart-viewport:active { cursor: grabbing; }
+
+    #chart-zoom-wrapper {
+      transform-origin: 0 0;
+      transition: transform 0.15s ease-out;
+      display: inline-block;
+      min-width: 100%;
+    }
+
+    /* Surcharge Google OrgChart */
+    #chart_div table {
+      border-collapse: separate !important;
+    }
+
+    .google-visualization-orgchart-node {
+      font-family: 'Segoe UI', system-ui, sans-serif !important;
+      font-size: 12px !important;
+      background: var(--bg-card) !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+      box-shadow: var(--shadow-sm) !important;
+      padding: 8px 11px !important;
+      min-width: 175px;
+      max-width: 230px;
+      text-align: left !important;
+      vertical-align: top !important;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+      cursor: pointer;
+    }
+
+    .google-visualization-orgchart-node:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14) !important;
+      border-color: var(--accent-primary) !important;
+    }
+
+    .google-visualization-orgchart-nodesel {
+      background: #f0fdf4 !important;
+      border: 2px solid var(--accent-primary) !important;
+      box-shadow: 0 0 0 3px rgba(44, 94, 79, 0.2) !important;
+    }
+
+    .google-visualization-orgchart-lineleft,
+    .google-visualization-orgchart-lineright,
+    .google-visualization-orgchart-linebottom {
+      border-color: #94a3b8 !important;
+    }
+
+    /* Styles internes des cartes */
+    .node-card { line-height: 1.35; }
+    .node-name {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #102a43;
+      display: block;
+    }
+    .node-dates {
+      font-size: 11px;
+      color: #486581;
+      margin-top: 2px;
+      display: block;
+    }
+    .node-role {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 6px;
+      font-size: 10px;
+      font-weight: 600;
+      border-radius: 4px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
+    .node-spouse {
+      margin-top: 5px;
+      padding-top: 4px;
+      border-top: 1px dashed #e2e8f0;
+      font-size: 11px;
+      color: var(--accent-crimson);
+      font-style: italic;
+    }
+    .node-badge-note {
+      float: right;
+      background: #2c5e4f;
+      color: #fff;
+      font-size: 9.5px;
+      padding: 1px 5px;
+      border-radius: 10px;
+      margin-left: 4px;
+    }
+    .node-highlight {
+      background: #fef2f2 !important;
+      border: 2.5px solid #dc2626 !important;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.22) !important;
+    }
+
+    /* Panneau latéral de détails */
+    aside#detail-panel {
+      width: 390px;
+      max-width: 92vw;
+      background: #fff;
+      border-left: 1px solid var(--border-soft);
+      box-shadow: -4px 0 20px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      z-index: 25;
+      transition: transform 0.25s ease;
+    }
+
+    aside#detail-panel.collapsed {
+      display: none;
+    }
+
+    .panel-header {
+      padding: 16px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .panel-header h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      color: var(--bg-header);
+    }
+
+    .panel-close {
+      background: none;
+      border: none;
+      font-size: 1.3rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      line-height: 1;
+    }
+
+    .panel-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      flex: 1;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .meta-group {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .meta-row {
+      margin-bottom: 6px;
+    }
+    .meta-row:last-child { margin-bottom: 0; }
+    .meta-label {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      display: block;
+    }
+
+    .hist-note {
+      background: #fffbeb;
+      border-left: 4px solid var(--accent-gold);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .hist-note h4 {
+      margin: 0 0 6px;
+      color: #92400e;
+      font-size: 0.88rem;
+    }
+
+    /* Vue Liste / Chronologique alternative */
+    #list-view {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 32px;
+      background: var(--bg-page);
+    }
+
+    .list-container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .person-list-item {
+      border-bottom: 1px solid #edf2f7;
+      padding: 12px 0;
+      cursor: pointer;
+    }
+    .person-list-item:hover { background: #f8fafc; }
+
+    footer {
+      background: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.76rem;
+      padding: 6px 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer a { color: #fbbf24; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title-block">
+      <h1>Descendance de Paul Tsa8enhohi (vers 1693 – 1774)</h1>
+      <p>Généalogie des familles Sébastien &amp; Bastien — Nation Huronne-Wendate (Wendake / Jeune-Lorette &amp; Trois-Rivières)</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="Rechercher un nom, une date, un lieu..." />
+      </div>
+      <button class="ctrl-btn" id="btnZoomOut" title="Zoom arrière">➖</button>
+      <button class="ctrl-btn" id="btnZoomReset" title="Réinitialiser le zoom">100%</button>
+      <button class="ctrl-btn" id="btnZoomIn" title="Zoom avant">➕</button>
+      <button class="ctrl-btn active" id="btnViewTree">🌳 Arbre</button>
+      <button class="ctrl-btn" id="btnViewList">📜 Fiches &amp; Notes</button>
+      <button class="ctrl-btn" id="btnTogglePanel">ℹ️ Détails</button>
+    </div>
+  </header>
+
+  <div class="legend-bar">
+    <div class="legend-items">
+      <span class="legend-item"><span class="dot dot-chief"></span> Grand Chef / Chef du Conseil</span>
+      <span class="legend-item"><span class="dot dot-note"></span> Note biographique ou archive disponible (cliquer sur une carte)</span>
+      <span class="legend-item"><span class="dot dot-match"></span> Résultat de recherche</span>
+    </div>
+    <div id="searchStatus">213 descendants répertoriés sur 11 générations</div>
+  </div>
+
+  <div class="workspace">
+    <!-- Vue Arbre -->
+    <div id="chart-viewport">
+      <div id="chart-zoom-wrapper">
+        <div id="chart_div"></div>
+      </div>
+    </div>
+
+    <!-- Vue Liste / Notes historiques -->
+    <div id="list-view">
+      <div class="list-container" id="listContainer"></div>
+    </div>
+
+    <!-- Panneau latéral biographique -->
+    <aside id="detail-panel">
+      <div class="panel-header">
+        <h2 id="panelTitle">Notice biographique</h2>
+        <button class="panel-close" id="btnClosePanel" title="Fermer">×</button>
+      </div>
+      <div class="panel-body" id="panelBody">
+        <p style="color: var(--text-muted);">
+          Cliquez sur n'importe quel individu dans l'arbre généalogique pour consulter sa filiation, ses dates de naissance, mariage et décès, sa profession ainsi que les notes historiques et archivistiques associées.
+        </p>
+        <div class="hist-note">
+          <h4>Repères historiques majeurs de la lignée</h4>
+          <ul style="padding-left: 18px; margin: 6px 0 0;">
+            <li><strong>Paul Tsa8enhohi (ca 1693–1774)</strong> : Grand Chef des Hurons-Wendats de 1693 à 1774.</li>
+            <li><strong>Petit Étienne Ondiaraété (1742–1830)</strong> : Chef du conseil; négocie le 4 septembre 1760 à La Prairie avec le général James Murray le sauf-conduit protégeant Lorette.</li>
+            <li><strong>Sébastien Sarenhes dit Bastien (ca 1749–1835)</strong> : Étudie au Dartmouth College (New Hampshire) dès 1772 avec Louis Vincent Sawantanan, puis enseigne à Lorette avec le père Gireault.</li>
+            <li><strong>Grands Chefs issus de la lignée</strong> : Nicolas Vincent Tsa8enhohi (1811–1844), Maurice Sébastien « Agnolien » (1883–1896), Maurice Bastien « Quézo / Sarenhes » (1909–1916), Ludger Bastien (1929–1935).</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Source : Arbre généalogique de <strong>Philippe Sébastien</strong> (<a href="https://gw.geneanet.org/philsebastien" target="_blank" rel="noopener">Geneanet — philsebastien</a>)</span>
+    <span>Utilisez la souris pour faire glisser l'arbre ou la barre de recherche pour localiser un ancêtre.</span>
+  </footer>
+
+  <script type="text/javascript">
+    // Base de données enrichie extraite de "Descendance de Paul Tsa8enhohi.pdf"
+    const PERSONS = [
+      {
+            "id": "node_0",
+            "parent": "",
+            "name": "Paul Tsa8enhohi",
+            "dates": "vers 1693 – 24 juil. 1774 (env. 81 ans)",
+            "birth": "Ancienne-Lorette, QC",
+            "death": "Notre-Dame-de-Lorette, Jeune-Lorette, QC",
+            "role": "Grand Chef des Hurons-Wendats (1693–1774)",
+            "spouses": [
+                  "m. Marie Josèphe Tsoendask8a (1693–1773)"
+            ],
+            "note": "Connu sous le nom de « Paul le Jeune » avant d’être nommé Grand-Chef des Hurons-Wendats. Épouse Marie Josèphe Tsoendask8a (née et baptisée le 4 mai 1693 à Notre-Dame de Québec, décédée le 16 août 1773 à Jeune-Lorette; citée dans le Dictionnaire généalogique de Cyprien Tanguay, tome 7, p. 129)."
+      },
+      {
+            "id": "node_1",
+            "parent": "node_0",
+            "name": "Étienne Eha8ennon",
+            "dates": "vers 1715 – avant 1767",
+            "birth": "Jeune-Lorette, QC",
+            "death": "Jeune-Lorette, QC",
+            "spouses": [
+                  "m. vers 1740 Geneviève Andhechonniak (ca 1720–ca 1754)"
+            ],
+            "note": "Étienne est veuf de Geneviève Andhechonniak dès décembre 1754 lors de la vente de son lot de terre à Val-Bélair."
+      },
+      {
+            "id": "node_2",
+            "parent": "node_1",
+            "name": "Petit Étienne Ondiaraété",
+            "dates": "1742 – 19 avr. 1830 (88 ans)",
+            "birth": "Wendake, Jeune-Lorette, QC",
+            "death": "Wendake, Jeune-Lorette, QC (inh. St-Ambroise)",
+            "role": "Chef du conseil des Hurons-Wendats",
+            "spouses": [
+                  "m. 9 fév. 1767 Véronique Tehonatsenhono",
+                  "m. 1797 Marie SimonIgnace"
+            ],
+            "note": "Chef du conseil de la nation huronne-wendate établi à Jeune-Lorette (Wendake). Le 4 septembre 1760, quelques jours avant la capitulation de Montréal, il se rend à La Prairie rencontrer le général britannique James Murray et obtient dès le lendemain un sauf-conduit permettant aux Hurons de regagner leurs terres de Lorette en toute sécurité. Son récit offre une rare perspective autochtone sur les négociations entourant la chute de la Nouvelle-France. Beau-père du Grand Chef Nicolas Vincent (Tsawenhohi)."
+      },
+      {
+            "id": "node_3",
+            "parent": "node_2",
+            "name": "Véronique Petit Étienne",
+            "dates": "27 mai 1770 – 15 juil. 1820 (50 ans)",
+            "birth": "Wendake, Jeune-Lorette, QC",
+            "death": "Notre-Dame-de-Lorette, Jeune-Lorette, QC",
+            "role": "Épouse du Grand Chef Nicolas Vincent",
+            "spouses": [
+                  "m. 24 nov. 1794 Nicolas Vincent Tsa8enhohi (1771–1844, Grand Chef 1811–1844)"
+            ],
+            "note": "Épouse à St-Ambroise-de-la-Jeune-Lorette le célèbre Grand Chef des Hurons-Wendats Nicolas Vincent Tsa8enhohi (né le 9 juin 1771 à Wendake, décédé le 31 octobre 1844)."
+      },
+      {
+            "id": "node_4",
+            "parent": "node_2",
+            "name": "Thérèse Petit Étienne",
+            "dates": "St-Ambroise-de-la-Jeune-Lorette",
+            "spouses": [
+                  "m. 23 nov. 1801 Ignace Picard Ok8andoron (1779–1839)"
+            ],
+            "note": "Mariée le 23 novembre 1801 à St-Ambroise-de-la-Jeune-Lorette avec Ignace Picard Ok8andoron (né le 5 février 1779, décédé le 16 février 1839)."
+      },
+      {
+            "id": "node_5",
+            "parent": "node_2",
+            "name": "Étienne Petit Étienne",
+            "dates": "7 avr. 1796 – 27 sept. 1841 (45 ans)",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "death": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "spouses": [
+                  "m. 2 oct. 1821 Magdeleine Genest (née 6 juil. 1797)"
+            ],
+            "note": "Fils de Petit Étienne et de Marie SimonIgnace (baptisé le 8 avril 1796 avant le mariage de ses parents)."
+      },
+      {
+            "id": "node_6",
+            "parent": "node_5",
+            "name": "Marie Petit Étienne",
+            "dates": "née vers 1823",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "spouses": [
+                  "m. 24 janv. 1843 Thomas Sébastien (né 2 janv. 1820)"
+            ],
+            "note": "Unit par son mariage la branche de Petit Étienne Ondiaraété et celle de son frère Sébastien Sarenhes (via Jean-Baptiste Sébastien)."
+      },
+      {
+            "id": "node_7",
+            "parent": "node_6",
+            "name": "Thomas Sébastien",
+            "dates": "né le 30 mars 1844"
+      },
+      {
+            "id": "node_8",
+            "parent": "node_6",
+            "name": "Adélaïde Sébastien",
+            "dates": "10 sept. 1846 – 20 avr. 1890 (43 ans)",
+            "spouses": [
+                  "m. 12 nov. 1839 Édouard Lainer"
+            ]
+      },
+      {
+            "id": "node_9",
+            "parent": "node_6",
+            "name": "Marie Bastien",
+            "dates": "née vers 1851",
+            "spouses": [
+                  "m. 12 fév. 1872 Étienne Gros-Louis (né 2 fév. 1852)"
+            ]
+      },
+      {
+            "id": "node_10",
+            "parent": "node_9",
+            "name": "Ovila Gros-Louis",
+            "dates": "1882 – 1936 (54 ans)",
+            "spouses": [
+                  "m. 1907 Clémentine Picard (1887–1960)"
+            ]
+      },
+      {
+            "id": "node_11",
+            "parent": "node_10",
+            "name": "Émile Gros-Louis",
+            "dates": "1908 – 1984 (76 ans)",
+            "spouses": [
+                  "m. 1928 Cécile Paquet"
+            ]
+      },
+      {
+            "id": "node_12",
+            "parent": "node_5",
+            "name": "Rosalie Petit Étienne",
+            "dates": "née le 12 sept. 1825",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC"
+      },
+      {
+            "id": "node_13",
+            "parent": "node_5",
+            "name": "Natalie Petit Étienne",
+            "dates": "née le 3 déc. 1829",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC"
+      },
+      {
+            "id": "node_14",
+            "parent": "node_5",
+            "name": "Marcelline Petit Étienne",
+            "dates": "14 oct. 1831 – 1er août 1832 (9 mois)",
+            "birth": "Jeune-Lorette, QC"
+      },
+      {
+            "id": "node_15",
+            "parent": "node_5",
+            "name": "Adélaïde Petit Étienne",
+            "dates": "née le 22 juin 1833",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC"
+      },
+      {
+            "id": "node_16",
+            "parent": "node_5",
+            "name": "Louise Petit Étienne",
+            "dates": "née le 14 nov. 1835",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC"
+      },
+      {
+            "id": "node_17",
+            "parent": "node_1",
+            "name": "Sébastien Sarenhes (dit Bastien)",
+            "dates": "vers 1749 – 1er sept. 1835 (env. 86 ans)",
+            "birth": "Wendake, Jeune-Lorette, QC",
+            "death": "St-Ambroise-de-la-Jeune-Lorette, QC (inh. 2 sept. 1835)",
+            "role": "Érudit (Dartmouth College) & Enseignant",
+            "spouses": [
+                  "m. 12 janv. 1778 Marie Hotte (1757–1836)"
+            ],
+            "note": "Frère de Petit Étienne Ondiaraété et ancêtre direct des familles Sébastien et Bastien. En 1772, Sébastien Sarenhes et Louis Vincent Sawantanan reçoivent une éducation au Dartmouth College à Hanover (New Hampshire). Revenu au village en 1775, il enseigne avec le père Gireault en attendant le retour de Louis Vincent. Marié en 1778 à Marie Hotte (née le 8 déc. 1757 à Ancienne-Lorette, décédée le 31 janv. 1836 à Jeune-Lorette). En 1807, il retourne au Dartmouth College pour inscrire deux de ses fils (un seul sera accepté)."
+      },
+      {
+            "id": "node_18",
+            "parent": "node_17",
+            "name": "Pierre Sébastien",
+            "dates": "16 oct. 1778 – inh. 29 janv. 1784 (5 ans)",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "death": "St-Pierre de Sorel, Sorel, QC",
+            "note": "Parrain : Pierre Hoet; Marraine : Louise A8endaës."
+      },
+      {
+            "id": "node_19",
+            "parent": "node_17",
+            "name": "Marie Magdeleine Sébastien",
+            "dates": "née le 12 oct. 1779",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "spouses": [
+                  "m. 9 nov. 1813 Ignace Picard Ok8andoron (1779–1839)"
+            ],
+            "note": "Parrain : Thomas Tsa8enhohi; Marraine : Marie Josèphe Liénard (sa grand-mère maternelle)."
+      },
+      {
+            "id": "node_20",
+            "parent": "node_17",
+            "name": "Isaac Sébastien",
+            "dates": "né vers 1780",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "role": "Maçon",
+            "spouses": [
+                  "m. 31 juil. 1815 Marie Josephte Zacharie Thomas (née 1er janv. 1785)"
+            ],
+            "note": "Exerçait le métier de maçon à St-Ambroise-de-la-Jeune-Lorette."
+      },
+      {
+            "id": "node_27",
+            "parent": "node_20",
+            "name": "Édouard Sébastien",
+            "dates": "25 mars 1816 – 5 nov. 1845 (29 ans)",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "spouses": [
+                  "m. 8 juin 1841 Marie Falardeau"
+            ],
+            "note": "Décédé accidentellement le 5 novembre 1845 à l’âge de 29 ans."
+      },
+      {
+            "id": "node_28",
+            "parent": "node_27",
+            "name": "Marie Basquin",
+            "dates": "avr. 1843 – 18 oct. 1843 (6 mois)"
+      },
+      {
+            "id": "node_29",
+            "parent": "node_27",
+            "name": "Édouard Sébastien",
+            "dates": "né et baptisé le 20 sept. 1843"
+      },
+      {
+            "id": "node_21",
+            "parent": "node_20",
+            "name": "Isabelle (Élisabeth) Sébastien",
+            "dates": "née le 14 mars 1818",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "spouses": [
+                  "m. Joseph L'Herault (né 2 déc. 1816)"
+            ],
+            "note": "Parrain : Jean-Baptiste Sébastien; Marraine : Angélique Bélisle."
+      },
+      {
+            "id": "node_22",
+            "parent": "node_21",
+            "name": "Joseph L'Herault",
+            "dates": "né vers 1838"
+      },
+      {
+            "id": "node_23",
+            "parent": "node_20",
+            "name": "Émilie Sébastien (Basquin)",
+            "dates": "2 juin 1820 – 16 août 1843 (23 ans)",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "spouses": [
+                  "m. 8 juin 1841 Joseph Falardeau (né 6 août 1816)"
+            ]
+      },
+      {
+            "id": "node_24",
+            "parent": "node_20",
+            "name": "Eliza Sébastien",
+            "dates": "28 août 1822 – 29 août 1822 (1 jour)"
+      },
+      {
+            "id": "node_30",
+            "parent": "node_20",
+            "name": "Athanase Sébastien",
+            "dates": "né le 20 mars 1824"
+      },
+      {
+            "id": "node_25",
+            "parent": "node_20",
+            "name": "Eulalie Sébastien",
+            "dates": "29 janv. 1831 – 8 fév. 1831 (10 jours)"
+      },
+      {
+            "id": "node_26",
+            "parent": "node_20",
+            "name": "Isaac Sébastien",
+            "dates": "3 sept. 1832 – inh. 4 sept. 1832 (1 jour)"
+      },
+      {
+            "id": "node_31",
+            "parent": "node_20",
+            "name": "Honorée Sébastien",
+            "dates": "22 juil. 1835 – 6 août 1835 (15 jours)",
+            "note": "Jumelle de Judith Sébastien."
+      },
+      {
+            "id": "node_32",
+            "parent": "node_20",
+            "name": "Judith Sébastien",
+            "dates": "22 juil. 1835 – 6 août 1835 (15 jours)",
+            "note": "Jumelle d’Honorée Sébastien."
+      },
+      {
+            "id": "node_33",
+            "parent": "node_17",
+            "name": "Thomas Sébastien",
+            "dates": "né vers 1782"
+      },
+      {
+            "id": "node_34",
+            "parent": "node_17",
+            "name": "Marie Louise Sébastien",
+            "dates": "née vers 1783",
+            "spouses": [
+                  "m. Barthélémi Koska (1775–1831)"
+            ]
+      },
+      {
+            "id": "node_35",
+            "parent": "node_34",
+            "name": "Agathe Koska",
+            "dates": "née en 1810",
+            "spouses": [
+                  "m. 1828 Georges Laveau"
+            ]
+      },
+      {
+            "id": "node_36",
+            "parent": "node_35",
+            "name": "Thomas Laveau",
+            "dates": "1835 – 1909 (74 ans)",
+            "spouses": [
+                  "m. 1871 Caroline Blais"
+            ]
+      },
+      {
+            "id": "node_37",
+            "parent": "node_35",
+            "name": "Alexandre Laveau",
+            "dates": "né le 24 nov. 1843",
+            "spouses": [
+                  "m. 10 nov. 1869 Marie Louise Sébastien (1836–/1888)"
+            ]
+      },
+      {
+            "id": "node_38",
+            "parent": "node_34",
+            "name": "Jean Baptiste Sébastien",
+            "dates": "né en 1812"
+      },
+      {
+            "id": "node_39",
+            "parent": "node_34",
+            "name": "Josephte Koskstehachitaharenre-Koska",
+            "dates": "née en 1823",
+            "spouses": [
+                  "m. Élie Sioui"
+            ]
+      },
+      {
+            "id": "node_40",
+            "parent": "node_17",
+            "name": "Jean-Baptiste Sébastien",
+            "dates": "3 mars 1785 – 17 juin 1848 (63 ans)",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "death": "Trois-Rivières, QC (inh. Immaculée-Conception)",
+            "role": "Chasseur",
+            "spouses": [
+                  "m. 13 janv. 1809 Agathe Zacharie Thomas (1789–1822)",
+                  "m. 8 sept. 1823 Louise Savard (1803–1876)"
+            ],
+            "note": "Né à Jeune-Lorette (parrain : Zacharie Hondaorenche; marraine : Véronique Onattenono). Chasseur de profession, il s’établit avec sa seconde épouse Louise Savard (décédée le 7 déc. 1876) à Trois-Rivières, donnant naissance à la lignée trifluvienne et montréalaise des Sébastien."
+      },
+      {
+            "id": "node_41",
+            "parent": "node_40",
+            "name": "Françoise Sébastien",
+            "dates": "née le 10 janv. 1810",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "role": "Représentée sur un tableau historique (1841)",
+            "spouses": [
+                  "m. 25 sept. 1826 Basile Picard (1802–1837)",
+                  "m. 23 nov. 1841 Jean Audet (né 3 avr. 1806)"
+            ],
+            "note": "Françoise Sébastien et sa fille Marguerite Picard figurent dans la célèbre peinture de Henry Daniel Thielcke : « The Presentation of a Newly Elected Chief of the Huron Tribe, Canada 1841 »."
+      },
+      {
+            "id": "node_42",
+            "parent": "node_41",
+            "name": "Marguerite Picard",
+            "dates": "St-Ambroise-de-la-Jeune-Lorette",
+            "note": "Représentée aux côtés de sa mère Françoise Sébastien dans le tableau de Henry Daniel Thielcke (1841)."
+      },
+      {
+            "id": "node_43",
+            "parent": "node_41",
+            "name": "Delphine Picard",
+            "dates": "née en 1835",
+            "spouses": [
+                  "m. 1860 Simon Romain"
+            ]
+      },
+      {
+            "id": "node_44",
+            "parent": "node_40",
+            "name": "Émilie Sébastien",
+            "dates": "24 nov. 1811 – 22 mars 1814 (2 ans)"
+      },
+      {
+            "id": "node_45",
+            "parent": "node_40",
+            "name": "Judith Sébastien",
+            "dates": "née le 7 déc. 1813",
+            "spouses": [
+                  "m. Charles Picard (né ca 1818)"
+            ]
+      },
+      {
+            "id": "node_46",
+            "parent": "node_40",
+            "name": "Jean Baptiste Sébastien",
+            "dates": "19 oct. 1817 – 13 août 1819 (21 mois)",
+            "note": "Parrain : Moyse Bastien; Marraine : Marie SimonIgnace."
+      },
+      {
+            "id": "node_47",
+            "parent": "node_40",
+            "name": "Thomas Sébastien",
+            "dates": "né le 2 janv. 1820",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "spouses": [
+                  "m. 24 janv. 1843 Marie Petit Étienne (née ca 1823)"
+            ],
+            "note": "Parrain : Damase Vincent (fils du Grand Chef Nicolas Vincent et de Véronique Petit-Étienne); Marraine : Thérèse Madesier."
+      },
+      {
+            "id": "node_53",
+            "parent": "node_40",
+            "name": "Joseph Sébastien",
+            "dates": "7 mai 1824 – 12 nov. 1869 (45 ans)",
+            "birth": "Notre-Dame-de-Lorette, Jeune-Lorette, QC",
+            "death": "Rivière Vermillon (nord de Trois-Rivières), QC",
+            "role": "Voyageur dans les Pays-d'en-Haut, Conducteur dans les bois, Corroyeur",
+            "spouses": [
+                  "m. 7 fév. 1853 Caroline Blais (1834–1907)"
+            ],
+            "note": "Employé de M. Gouin, Joseph Sébastien faisait la tournée des chantiers forestiers au nord de Trois-Rivières pour vérifier l’approvisionnement (chevaux, vivres, etc.). Au cours de sa tournée en novembre 1869 près de la rivière Vermillon, il a disparu (présumé noyé). Inhumé le 23 janvier 1871 à l’Immaculée-Conception de Trois-Rivières."
+      },
+      {
+            "id": "node_54",
+            "parent": "node_53",
+            "name": "Édouard Sébastien",
+            "dates": "28 fév. 1854 – 1er juil. 1905 (51 ans)",
+            "birth": "Immaculée-Conception, Trois-Rivières, QC",
+            "death": "Trois-Rivières, QC",
+            "role": "Cordonnier, Mégissier",
+            "spouses": [
+                  "m. 10 oct. 1877 Étudienne Panneton (1858–1894)"
+            ]
+      },
+      {
+            "id": "node_55",
+            "parent": "node_54",
+            "name": "Marie Georgina Sébastien",
+            "dates": "13 nov. 1877 – vers 1924 (env. 47 ans)",
+            "birth": "Trois-Rivières, QC",
+            "spouses": [
+                  "m. 5 juil. 1908 Moïse Dauphinais (1877–1965)"
+            ]
+      },
+      {
+            "id": "node_56",
+            "parent": "node_54",
+            "name": "Joseph-Édouard Sébastien",
+            "dates": "30 juil. 1879 – 25 nov. 1914 (35 ans)",
+            "birth": "Trois-Rivières, QC",
+            "death": "Hôpital St-Joseph, Trois-Rivières, QC",
+            "role": "Mégissier, Tailleur de gants, Gantier",
+            "spouses": [
+                  "m. 6 oct. 1902 Mary St-Ours (1877–1906)",
+                  "m. 7 mai 1910 Caroline Paquin (1870–1944)"
+            ]
+      },
+      {
+            "id": "node_57",
+            "parent": "node_56",
+            "name": "Henri Sébastien",
+            "dates": "20 fév. 1904 – 20 août 1990 (86 ans)",
+            "birth": "Immaculée-Conception, Trois-Rivières, QC",
+            "death": "Montréal, QC (inh. Cimetière Côte-des-Neiges)",
+            "role": "Typographe",
+            "spouses": [
+                  "m. 2 juin 1927 Blanche Blais (1901–1976)"
+            ],
+            "note": "Joseph Henri Martial Louis Sébastien, typographe, épouse Marie Blanche Victoria Blais à Saint-Évariste-de-Forsyth le 2 juin 1927."
+      },
+      {
+            "id": "node_58",
+            "parent": "node_57",
+            "name": "Suzanne Sébastien",
+            "dates": "4 janv. 1929 – 9 juin 2024 (95 ans)",
+            "birth": "Paroisse St-Philippe, Trois-Rivières, QC",
+            "spouses": [
+                  "m. Charles Arcand"
+            ],
+            "note": "Marie Thérèse Céline Suzanne Sébastien."
+      },
+      {
+            "id": "node_59",
+            "parent": "node_58",
+            "name": "Marie Arcand",
+            "dates": "née en 1957"
+      },
+      {
+            "id": "node_60",
+            "parent": "node_58",
+            "name": "Charles Arcand",
+            "dates": "né en 1959"
+      },
+      {
+            "id": "node_61",
+            "parent": "node_58",
+            "name": "Geneviève Arcand",
+            "dates": "née en 1963"
+      },
+      {
+            "id": "node_62",
+            "parent": "node_57",
+            "name": "Gilles Sébastien",
+            "dates": "24 mars 1930 – 1er janv. 2024 (93 ans)",
+            "birth": "Paroisse St-Philippe, Trois-Rivières, QC",
+            "death": "Ville Mont-Royal, QC",
+            "role": "Ingénieur",
+            "spouses": [
+                  "m. 24 oct. 1959 Jacline Arsenault (née 19 sept. 1934)"
+            ],
+            "note": "Joseph Philippe Henri Gilles Sébastien, ingénieur."
+      },
+      {
+            "id": "node_63",
+            "parent": "node_62",
+            "name": "Louise Sébastien",
+            "dates": "née le 29 nov. 1960"
+      },
+      {
+            "id": "node_64",
+            "parent": "node_62",
+            "name": "Annie Sébastien",
+            "dates": "née le 31 mars 1963"
+      },
+      {
+            "id": "node_65",
+            "parent": "node_62",
+            "name": "François Sébastien",
+            "dates": "né le 26 mars 1965, St-Hilaire, QC",
+            "spouses": [
+                  "m. Nathalie"
+            ]
+      },
+      {
+            "id": "node_66",
+            "parent": "node_65",
+            "name": "Daphné Sébastien",
+            "dates": "née en 2007"
+      },
+      {
+            "id": "node_67",
+            "parent": "node_65",
+            "name": "Guillaume Sébastien",
+            "dates": "né en 2009"
+      },
+      {
+            "id": "node_68",
+            "parent": "node_65",
+            "name": "Edgar Sébastien",
+            "dates": "né en 2011"
+      },
+      {
+            "id": "node_69",
+            "parent": "node_57",
+            "name": "Guy Sébastien",
+            "dates": "23 nov. 1931 – 27 mai 1971 (39 ans)",
+            "birth": "Paroisse St-Philippe, Trois-Rivières, QC",
+            "death": "Ville Mont-Royal, QC (inh. Notre-Dame-des-Neiges)",
+            "role": "Médecin",
+            "spouses": [
+                  "m. 10 oct. 1959 Marguerite « Margot » Lalonde"
+            ],
+            "note": "Joseph Guy André Sébastien, médecin."
+      },
+      {
+            "id": "node_70",
+            "parent": "node_69",
+            "name": "Dominique Sébastien",
+            "dates": "née en 1961"
+      },
+      {
+            "id": "node_71",
+            "parent": "node_69",
+            "name": "Nathalie Sébastien",
+            "dates": "née en 1963"
+      },
+      {
+            "id": "node_72",
+            "parent": "node_69",
+            "name": "Luc Sébastien",
+            "dates": "22 nov. 1965 – 7 juin 2014 (48 ans), Montréal"
+      },
+      {
+            "id": "node_73",
+            "parent": "node_57",
+            "name": "Me Pierre Sébastien, c.r., Ad. E.",
+            "dates": "né le 5 sept. 1936",
+            "birth": "Immaculée-Conception, Trois-Rivières, QC",
+            "role": "Avocat, Conseiller de la Reine / du Roi, Ancien Bâtonnier du Québec (1984–1985), Avocat émérite (Ad. E.)",
+            "spouses": [
+                  "m. 26 mai 1962 Renée Charest (née 31 oct. 1941, Outremont, QC)"
+            ],
+            "note": "Nommé Conseiller de la Reine en 1976 (aujourd’hui Conseiller du Roi). Ancien Bâtonnier du Québec (1984–1985), il reçoit en 2007 la distinction d’Avocat émérite (Ad. E.) décernée par le Barreau du Québec."
+      },
+      {
+            "id": "node_74",
+            "parent": "node_73",
+            "name": "Jean Sébastien",
+            "dates": "né le 1er août 1963",
+            "birth": "Montréal, QC",
+            "spouses": [
+                  "m. Denise Babin (née 1965)",
+                  "m. 10 oct. 2010 Hélène Arsenault (née 28 oct. 1965)"
+            ]
+      },
+      {
+            "id": "node_75",
+            "parent": "node_74",
+            "name": "Frédéric Babin Sébastien",
+            "dates": "né le 10 juin 1994",
+            "birth": "Montréal, QC",
+            "spouses": [
+                  "m. 1er oct. 2023 Miranda Clarke"
+            ]
+      },
+      {
+            "id": "node_76",
+            "parent": "node_73",
+            "name": "Philippe Sébastien",
+            "dates": "né le 19 oct. 1965",
+            "birth": "Hôpital Notre-Dame, Montréal, QC",
+            "role": "Auteur de l'arbre généalogique",
+            "spouses": [
+                  "m. 21 mai 1994 Chantal Heynemand (née 19 avr. 1966, Montréal)"
+            ],
+            "note": "Baptisé à l’église Notre-Dame-des-Anges (paroisse Sainte-Famille-de-Bordeaux-Cartierville, Montréal). Marié le 21 mai 1994 à St-Hippolyte (St-Laurent, QC) avec Chantal Heynemand."
+      },
+      {
+            "id": "node_77",
+            "parent": "node_76",
+            "name": "Stephanie Sébastien",
+            "dates": "née le 23 sept. 1997, L'Île-Bizard, QC"
+      },
+      {
+            "id": "node_78",
+            "parent": "node_76",
+            "name": "Heidi Sébastien",
+            "dates": "née le 21 janv. 2000, L'Île-Bizard, QC"
+      },
+      {
+            "id": "node_79",
+            "parent": "node_76",
+            "name": "Rachel Sébastien",
+            "dates": "née le 29 oct. 2003, L'Île-Bizard, QC"
+      },
+      {
+            "id": "node_80",
+            "parent": "node_73",
+            "name": "Louis Sébastien",
+            "dates": "né le 25 avr. 1968",
+            "birth": "St-Lambert, QC",
+            "spouses": [
+                  "m. France Sicard (née 28 juin 1968, Montréal)"
+            ]
+      },
+      {
+            "id": "node_81",
+            "parent": "node_80",
+            "name": "Camille Sébastien",
+            "dates": "née en 1998, Montréal, QC"
+      },
+      {
+            "id": "node_82",
+            "parent": "node_80",
+            "name": "Jules Sébastien",
+            "dates": "né le 28 mars 2001, Montréal, QC"
+      },
+      {
+            "id": "node_83",
+            "parent": "node_54",
+            "name": "Corinne Sébastien",
+            "dates": "11 fév. 1884 – 9 mars 1929 (45 ans)",
+            "spouses": [
+                  "m. 19 juil. 1909 Horace Brunet (1879–1937)"
+            ]
+      },
+      {
+            "id": "node_84",
+            "parent": "node_54",
+            "name": "Gabrielle Sébastien",
+            "dates": "21 mai 1891 – 19 nov. 1981 (90 ans)",
+            "spouses": [
+                  "m. 18 août 1928 Armand Desjardins (1891–1979)"
+            ]
+      },
+      {
+            "id": "node_85",
+            "parent": "node_53",
+            "name": "Louise Sébastien",
+            "dates": "née vers 1856",
+            "spouses": [
+                  "m. 12 sept. 1876 Luc Picard (né 22 juin 1855)"
+            ]
+      },
+      {
+            "id": "node_86",
+            "parent": "node_53",
+            "name": "Marie Georgina Sébastien",
+            "dates": "15 mars 1858 – 1941 (83 ans), New Bedford, MA",
+            "spouses": [
+                  "m. Louis Racette (1858–1916)"
+            ]
+      },
+      {
+            "id": "node_87",
+            "parent": "node_53",
+            "name": "Églephire Sébastien",
+            "dates": "9 avr. 1860 – 1er janv. 1915 (54 ans)",
+            "spouses": [
+                  "m. Edmond Lamothe (1862–1885)",
+                  "m. Pierre-Virgile Soucy (1853–1914)"
+            ]
+      },
+      {
+            "id": "node_88",
+            "parent": "node_53",
+            "name": "Philomène Sébastien",
+            "dates": "7 juin 1862 – 6 août 1863 (13 mois)"
+      },
+      {
+            "id": "node_89",
+            "parent": "node_53",
+            "name": "Marie Georgiana Sébastien",
+            "dates": "1863 – 16 juin 1892 (29 ans), Montréal",
+            "role": "Gouvernante"
+      },
+      {
+            "id": "node_90",
+            "parent": "node_53",
+            "name": "Marie Anne Sébastien",
+            "dates": "1er juin 1865 – 13 mai 1867 (23 mois)"
+      },
+      {
+            "id": "node_91",
+            "parent": "node_40",
+            "name": "Jean Baptiste Sébastien",
+            "dates": "né le 29 oct. 1825, Jeune-Lorette, QC"
+      },
+      {
+            "id": "node_92",
+            "parent": "node_40",
+            "name": "Abraham Sébastien",
+            "dates": "25 janv. 1827 – 18 mars 1871 (44 ans)"
+      },
+      {
+            "id": "node_93",
+            "parent": "node_40",
+            "name": "Henriette (Marie-Anne) Sébastien",
+            "dates": "12 juin 1828 – 8 avr. 1905 (76 ans)",
+            "spouses": [
+                  "m. 18 sept. 1848 Antoine Noël (né 1er mai 1821)"
+            ]
+      },
+      {
+            "id": "node_94",
+            "parent": "node_40",
+            "name": "Adilon Sébastien",
+            "dates": "2 nov. 1832 – 2 janv. 1833 (2 mois)"
+      },
+      {
+            "id": "node_95",
+            "parent": "node_40",
+            "name": "Prosper Sébastien",
+            "dates": "20 avr. 1834 – 20 sept. 1834 (5 mois)"
+      },
+      {
+            "id": "node_96",
+            "parent": "node_40",
+            "name": "Marie Céleste Sébastien",
+            "dates": "28 juil. 1835 – 31 juil. 1835 (3 jours)"
+      },
+      {
+            "id": "node_97",
+            "parent": "node_40",
+            "name": "Marie Sara Sébastien",
+            "dates": "28 juil. 1835 – 15 sept. 1835 (1 mois)"
+      },
+      {
+            "id": "node_98",
+            "parent": "node_40",
+            "name": "Marie Louise Sébastien",
+            "dates": "13 nov. 1836 – avant 1888, Trois-Rivières",
+            "spouses": [
+                  "m. 10 nov. 1869 Alexandre Laveau (né 24 nov. 1843)"
+            ]
+      },
+      {
+            "id": "node_99",
+            "parent": "node_40",
+            "name": "Philomène Sébastien",
+            "dates": "née le 29 sept. 1838",
+            "spouses": [
+                  "m. 5 juil. 1859 Prudent Ouellet (1831–1862)"
+            ]
+      },
+      {
+            "id": "node_100",
+            "parent": "node_40",
+            "name": "Angélique Sébastien",
+            "dates": "18 mars 1841 – 8 oct. 1841 (6 mois)"
+      },
+      {
+            "id": "node_101",
+            "parent": "node_17",
+            "name": "Étienne Sébastien",
+            "dates": "3 sept. 1786 – 18 fév. 1795 (8 ans)"
+      },
+      {
+            "id": "node_102",
+            "parent": "node_17",
+            "name": "Moyse Sébastien (Moïse Basquin)",
+            "dates": "vers 1789 – 6 août 1838 (env. 49 ans)",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "spouses": [
+                  "m. 3 nov. 1809 Angélique Bélisle (née ca 1788)"
+            ]
+      },
+      {
+            "id": "node_103",
+            "parent": "node_102",
+            "name": "Angélique Sébastien",
+            "dates": "28 juil. 1810 – inh. 5 fév. 1811 (6 mois)"
+      },
+      {
+            "id": "node_104",
+            "parent": "node_102",
+            "name": "Julie Sébastien",
+            "dates": "née le 1er juin 1812"
+      },
+      {
+            "id": "node_105",
+            "parent": "node_102",
+            "name": "Simon Sébastien",
+            "dates": "11 juil. 1814 – 20 déc. 1814 (5 mois)"
+      },
+      {
+            "id": "node_106",
+            "parent": "node_102",
+            "name": "Adélaïde Sébastien",
+            "dates": "23 fév. 1821 – 20 avr. 1890 (69 ans)"
+      },
+      {
+            "id": "node_107",
+            "parent": "node_102",
+            "name": "Isaïe Sébastien",
+            "dates": "né le 30 juil. 1824"
+      },
+      {
+            "id": "node_108",
+            "parent": "node_17",
+            "name": "Barthélémi Sébastien",
+            "dates": "15 août 1795 – 15 avr. 1797 (20 mois)",
+            "note": "Sébastien Sarënes signe le registre au baptême de Barthélémi."
+      },
+      {
+            "id": "node_109",
+            "parent": "node_17",
+            "name": "Ursule Sébastien",
+            "dates": "3 janv. 1798 – 5 janv. 1798 (2 jours)"
+      },
+      {
+            "id": "node_110",
+            "parent": "node_17",
+            "name": "Stanislas Koska Sébastien",
+            "dates": "23 juin 1799 – 24 mars 1845 (45 ans)",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "spouses": [
+                  "m. 27 oct. 1818 Henriette Rodridet / Picard (1795–1879)"
+            ],
+            "note": "Né et baptisé le 23 juin 1799 à St-Ambroise-de-la-Jeune-Lorette. Épouse Henriette Rodzidet dite Picard (fille d’Augustin Picard et d’Angélique Koska)."
+      },
+      {
+            "id": "node_111",
+            "parent": "node_110",
+            "name": "Natalie Sébastien",
+            "dates": "7 fév. 1820 – 10 janv. 1829 (8 ans)"
+      },
+      {
+            "id": "node_112",
+            "parent": "node_110",
+            "name": "Maurice Sébastien (« Agnolien — L’Ours »)",
+            "dates": "12 mars 1823 – 1896 (73 ans)",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "role": "Grand Chef des Hurons (1883–1896)",
+            "spouses": [
+                  "m. Marie Loubier (née 26 mars 1824, Beauceville)"
+            ],
+            "note": "Grand Chef des Hurons-Wendats de 1883 à 1896 sous le nom d’Agnolien (« L’Ours »). Fondateur initial de l’entreprise familiale de fabrication artisanale (raquettes, mocassins) qui deviendra Bastien Brothers / Bastien Industries."
+      },
+      {
+            "id": "node_113",
+            "parent": "node_112",
+            "name": "Delphine Sébastien",
+            "dates": "née le 15 sept. 1847"
+      },
+      {
+            "id": "node_114",
+            "parent": "node_112",
+            "name": "Claire Sébastien",
+            "dates": "24 juin 1849 – 19 déc. 1923 (74 ans)"
+      },
+      {
+            "id": "node_115",
+            "parent": "node_112",
+            "name": "Maurice Bastien (« Quézo / Sarenhes »)",
+            "dates": "17 août 1855 – 17 avr. 1932 (76 ans)",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "role": "Grand Chef des Hurons (1909–1916) & Manufacturier",
+            "spouses": [
+                  "m. Adélaïde Théberge (1853–1920)",
+                  "m. 15 nov. 1922 Marie Martin (1871–1933)"
+            ],
+            "note": "Né Maurice Sébastien, il porte le nom huron Quézo / Sarenhes (« Le grand arbre ») et est Grand Chef de 1909 à 1916. Poursuit le développement de l’entreprise familiale Bastien Brothers."
+      },
+      {
+            "id": "node_116",
+            "parent": "node_115",
+            "name": "Marie-Louise (Eva-Louise) Bastien",
+            "dates": "née en 1877",
+            "spouses": [
+                  "m. 26 sept. 1899 Alphonse Jean (né 8 déc. 1866)"
+            ]
+      },
+      {
+            "id": "node_117",
+            "parent": "node_115",
+            "name": "Maurice Bastien",
+            "dates": "5 sept. 1877 – avant 1894"
+      },
+      {
+            "id": "node_118",
+            "parent": "node_115",
+            "name": "Télesphore Émile Bastien",
+            "dates": "né le 14 sept. 1878"
+      },
+      {
+            "id": "node_119",
+            "parent": "node_115",
+            "name": "Ludger Bastien",
+            "dates": "18 oct. 1879 – 18 sept. 1948 (68 ans)",
+            "birth": "St-Ambroise-de-la-Jeune-Lorette, QC",
+            "role": "Grand Chef (1929–1935), Député de Québec (1924–1927), Industriel",
+            "spouses": [
+                  "m. 19 mai 1903 Joséphine Martel (1882–1963)"
+            ],
+            "note": "Débute dans les affaires en 1900 comme manufacturier et tanneur au sein de Bastien Brothers. Président de Bastien et Bastien ltée et de Bastien, Gagnon et Cloutier ltée; vice-président d’Alexandre Bastien ltée et de Bastien Silver Fox Breeders Ltd. Chef du conseil de bande (1904–1917), conseiller municipal de Loretteville (1912–1917), député conservateur de Québec à l’Assemblée législative (1924–1927) et Grand Chef des Hurons de Lorette de 1929 à 1935."
+      },
+      {
+            "id": "node_119a",
+            "parent": "node_119",
+            "name": "Mathieu Bastien",
+            "dates": "né en fév. 1904"
+      },
+      {
+            "id": "node_119b",
+            "parent": "node_119",
+            "name": "Gérard Bastien",
+            "dates": "né en juin 1905"
+      },
+      {
+            "id": "node_119c",
+            "parent": "node_119",
+            "name": "Lucienne Bastien",
+            "dates": "née en oct. 1906"
+      },
+      {
+            "id": "node_119d",
+            "parent": "node_119",
+            "name": "Marcel Bastien",
+            "dates": "né en janv. 1909",
+            "spouses": [
+                  "m. Olive McKinley"
+            ]
+      },
+      {
+            "id": "node_119d1",
+            "parent": "node_119d",
+            "name": "Heather Bastien",
+            "dates": "1er juin 1932 – 26 janv. 2017 (84 ans)",
+            "spouses": [
+                  "m. Léonard Brideau"
+            ]
+      },
+      {
+            "id": "node_119d1a",
+            "parent": "node_119d1",
+            "name": "Andrée Brideau Chauret",
+            "dates": "née en 1952"
+      },
+      {
+            "id": "node_119d1b",
+            "parent": "node_119d1",
+            "name": "Robert Brideau Bastien",
+            "dates": "né en 1964"
+      },
+      {
+            "id": "node_119d1c",
+            "parent": "node_119d1",
+            "name": "Josette Brideau",
+            "dates": "née en 1970"
+      },
+      {
+            "id": "node_119d2",
+            "parent": "node_119d",
+            "name": "Josette (Josephte) Bastien",
+            "dates": "née le 4 oct. 1933",
+            "spouses": [
+                  "m. Romain Villeneuve"
+            ]
+      },
+      {
+            "id": "node_119d3",
+            "parent": "node_119d",
+            "name": "Ludger Bastien",
+            "dates": "né le 20 août 1934",
+            "spouses": [
+                  "m. Charlotte Bastien-Schulte"
+            ]
+      },
+      {
+            "id": "node_119d3a",
+            "parent": "node_119d3",
+            "name": "Denis Bastien",
+            "dates": "né en 1957"
+      },
+      {
+            "id": "node_119d3b",
+            "parent": "node_119d3",
+            "name": "Lorraine Bastien",
+            "dates": "née en 1959"
+      },
+      {
+            "id": "node_119d3c",
+            "parent": "node_119d3",
+            "name": "Rémy Bastien",
+            "dates": "né en 1963"
+      },
+      {
+            "id": "node_119d3d",
+            "parent": "node_119d3",
+            "name": "Jean-Ludger Bastien",
+            "dates": "né en 1965"
+      },
+      {
+            "id": "node_119d4",
+            "parent": "node_119d",
+            "name": "Élisabeth Bastien",
+            "dates": "née le 20 sept. 1935",
+            "spouses": [
+                  "m. Fernand Ste-Marie"
+            ]
+      },
+      {
+            "id": "node_119d5",
+            "parent": "node_119d",
+            "name": "Michèle Bastien",
+            "dates": "née le 31 mars 1941",
+            "spouses": [
+                  "m. Marcel Bédard"
+            ]
+      },
+      {
+            "id": "node_119d6",
+            "parent": "node_119d",
+            "name": "Hélène Bastien",
+            "dates": "",
+            "spouses": [
+                  "m. Dave Bender"
+            ]
+      },
+      {
+            "id": "node_119e",
+            "parent": "node_119",
+            "name": "Simonne Bastien",
+            "dates": "née en fév. 1910"
+      },
+      {
+            "id": "node_119f",
+            "parent": "node_119",
+            "name": "Pauline Bastien",
+            "dates": "née le 11 août 1912"
+      },
+      {
+            "id": "node_120",
+            "parent": "node_115",
+            "name": "Elmire Bastien",
+            "dates": "17 mars 1881 – 15 juil. 1950 (69 ans)",
+            "spouses": [
+                  "m. 19 mai 1903 Dr Eudore Charles Verret (1877–1948)"
+            ]
+      },
+      {
+            "id": "node_121",
+            "parent": "node_115",
+            "name": "Armand Bastien",
+            "dates": "5 juil. 1882 – 26 janv. 1949 (66 ans), Outremont, QC",
+            "spouses": [
+                  "m. 21 juin 1905 Blanche Bresse (1883–1979)"
+            ]
+      },
+      {
+            "id": "node_122",
+            "parent": "node_121",
+            "name": "Gérard Armand Bastien",
+            "dates": "né vers juin 1906"
+      },
+      {
+            "id": "node_123",
+            "parent": "node_121",
+            "name": "Blanche Bastien",
+            "dates": "née vers août 1907"
+      },
+      {
+            "id": "node_124",
+            "parent": "node_121",
+            "name": "Gustave Bastien",
+            "dates": "né en avr. 1909"
+      },
+      {
+            "id": "node_125",
+            "parent": "node_121",
+            "name": "Sarto Bastien",
+            "dates": "vers 1911 – 2 juin 2007 (env. 96 ans), Pointe-Claire, QC",
+            "spouses": [
+                  "m. Alberte Cloutier"
+            ]
+      },
+      {
+            "id": "node_126",
+            "parent": "node_125",
+            "name": "Conrad Bastien",
+            "dates": "décédé le 17 fév. 2005, Montréal",
+            "spouses": [
+                  "m. Nicole Jolicoeur"
+            ]
+      },
+      {
+            "id": "node_127",
+            "parent": "node_126",
+            "name": "François Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_128",
+            "parent": "node_126",
+            "name": "Louis Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_129",
+            "parent": "node_121",
+            "name": "Armand Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_130",
+            "parent": "node_121",
+            "name": "Laval Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_131",
+            "parent": "node_121",
+            "name": "Yves Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_132",
+            "parent": "node_121",
+            "name": "Fleurette Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_133",
+            "parent": "node_115",
+            "name": "Ernest Bastien",
+            "dates": "né le 30 août 1883"
+      },
+      {
+            "id": "node_134",
+            "parent": "node_115",
+            "name": "Joseph Bastien",
+            "dates": "22 déc. 1884 – 2 fév. 1974 (89 ans)",
+            "role": "Directeur, Holt, Renfrew & Co., Ltd., Québec",
+            "spouses": [
+                  "m. 8 mars 1910 Irene Knight (1886–1953)",
+                  "m. Bérangère Gagnon (née 12 août 1910)"
+            ],
+            "note": "Directeur chez Holt, Renfrew & Co., Ltd. à Québec. Épouse en premières noces Irene Knight (1886–1953) le 8 mars 1910 à la basilique Notre-Dame de Québec, puis Bérangère Gagnon."
+      },
+      {
+            "id": "node_134a",
+            "parent": "node_134",
+            "name": "Maurice Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_134b",
+            "parent": "node_134",
+            "name": "Harold Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_135",
+            "parent": "node_115",
+            "name": "Joseph Gazoli Bastien",
+            "dates": "16 avr. 1886 – fév. 1970 (83 ans)",
+            "spouses": [
+                  "m. 1914 Germaine Fiset"
+            ]
+      },
+      {
+            "id": "node_136",
+            "parent": "node_115",
+            "name": "Alexandre Noël Bastien",
+            "dates": "25 déc. 1887 – 2 fév. 1974 (86 ans)",
+            "spouses": [
+                  "m. 21 mai 1912 Marie-Bella Tourangeau"
+            ]
+      },
+      {
+            "id": "node_137",
+            "parent": "node_136",
+            "name": "Lucette Bastien",
+            "dates": "1913 – 1967 (54 ans)",
+            "spouses": [
+                  "m. 1936 Paul Laframboise"
+            ]
+      },
+      {
+            "id": "node_138",
+            "parent": "node_136",
+            "name": "Linette Bastien",
+            "dates": "1913 – 1997 (84 ans)",
+            "spouses": [
+                  "m. 1938 Claude Delisle"
+            ]
+      },
+      {
+            "id": "node_139",
+            "parent": "node_136",
+            "name": "Edith Bastien",
+            "dates": "",
+            "spouses": [
+                  "m. 1940 Noël Maher"
+            ]
+      },
+      {
+            "id": "node_140",
+            "parent": "node_139",
+            "name": "Gordon Maher",
+            "dates": ""
+      },
+      {
+            "id": "node_140a",
+            "parent": "node_140",
+            "name": "Gordon Kenneth Maher",
+            "dates": ""
+      },
+      {
+            "id": "node_141",
+            "parent": "node_139",
+            "name": "Elaine Maher",
+            "dates": "1941 – 1965 (24 ans)"
+      },
+      {
+            "id": "node_142",
+            "parent": "node_115",
+            "name": "Marie-Aline-Clara Bastien",
+            "dates": "née le 25 fév. 1889"
+      },
+      {
+            "id": "node_143",
+            "parent": "node_115",
+            "name": "Cyrille Émile Bastien",
+            "dates": "9 nov. 1890 – 13 mai 1977 (86 ans), Wendake",
+            "role": "Co-dirigeant de Bastien Brothers",
+            "spouses": [
+                  "m. 5 juin 1916 Valéda Falardeau (1893–1954)"
+            ]
+      },
+      {
+            "id": "node_143a",
+            "parent": "node_143",
+            "name": "Diane Bastien",
+            "dates": "1917 – 2007 (90 ans)"
+      },
+      {
+            "id": "node_144",
+            "parent": "node_143",
+            "name": "Roland Bastien",
+            "dates": "1919 – 8 mars 2003 (84 ans)",
+            "role": "Fondateur de Bastien Industries",
+            "spouses": [
+                  "m. Liliane Michaud"
+            ],
+            "note": "Roland Bastien fonde Bastien Industries (produits artisanaux, raquettes, mocassins), dans la continuité de l’entreprise bâtie par son grand-père Maurice, son oncle Maurice jr et son père Cyrille (Bastien Brothers). L’entreprise sera ensuite dirigée par sa fille Ginette Bastien jusqu’en 2022."
+      },
+      {
+            "id": "node_145",
+            "parent": "node_144",
+            "name": "Francine Bastien",
+            "dates": "1959 – 1959"
+      },
+      {
+            "id": "node_146",
+            "parent": "node_144",
+            "name": "Joseph Bastien",
+            "dates": "1963 – 1963"
+      },
+      {
+            "id": "node_147",
+            "parent": "node_144",
+            "name": "Pierre Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_148",
+            "parent": "node_144",
+            "name": "Lise Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_149",
+            "parent": "node_148",
+            "name": "Eve Bastien",
+            "dates": "",
+            "spouses": [
+                  "m. M. Rock"
+            ]
+      },
+      {
+            "id": "node_150",
+            "parent": "node_149",
+            "name": "Cheyenne Rock",
+            "dates": ""
+      },
+      {
+            "id": "node_151",
+            "parent": "node_144",
+            "name": "Ginette Bastien",
+            "dates": "",
+            "role": "Dirigeante de Bastien Industries (jusqu'en 2022)"
+      },
+      {
+            "id": "node_152",
+            "parent": "node_151",
+            "name": "Aicha Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_153",
+            "parent": "node_151",
+            "name": "Joseph Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_154",
+            "parent": "node_144",
+            "name": "Christine Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_155",
+            "parent": "node_144",
+            "name": "Denis Kalo Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_156",
+            "parent": "node_155",
+            "name": "Maggie Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_157",
+            "parent": "node_155",
+            "name": "Marilou Bastien",
+            "dates": ""
+      },
+      {
+            "id": "node_158",
+            "parent": "node_143",
+            "name": "François Bastien",
+            "dates": "1921 – 2007 (86 ans)"
+      },
+      {
+            "id": "node_159",
+            "parent": "node_143",
+            "name": "Louisette Bastien",
+            "dates": "vers 1923 – 2010",
+            "spouses": [
+                  "m. Pierre Rolland"
+            ]
+      },
+      {
+            "id": "node_160",
+            "parent": "node_143",
+            "name": "Marguerite Bastien",
+            "dates": "1929 – 1930 (1 an)"
+      },
+      {
+            "id": "node_160a",
+            "parent": "node_143",
+            "name": "Céline Bastien",
+            "dates": "",
+            "spouses": [
+                  "m. Alexandre Bourassa"
+            ]
+      },
+      {
+            "id": "node_160b",
+            "parent": "node_143",
+            "name": "Yolande Bastien",
+            "dates": "",
+            "spouses": [
+                  "m. Robert L'Heureux"
+            ]
+      },
+      {
+            "id": "node_160c",
+            "parent": "node_143",
+            "name": "Hélène Bastien",
+            "dates": "",
+            "spouses": [
+                  "m. Robert Dussault"
+            ]
+      },
+      {
+            "id": "node_161",
+            "parent": "node_115",
+            "name": "Marie Rose Delphine Bastien",
+            "dates": "née le 11 juin 1892"
+      },
+      {
+            "id": "node_162",
+            "parent": "node_115",
+            "name": "Maurice William Earl Bastien",
+            "dates": "10 janv. 1894 – 8 juil. 1960 (66 ans)",
+            "spouses": [
+                  "m. 25 avr. 1921 Angéline Boucher (1898–1986)"
+            ]
+      },
+      {
+            "id": "node_163",
+            "parent": "node_162",
+            "name": "Madeleine Bastien",
+            "dates": "1922 – 1972 (50 ans)"
+      },
+      {
+            "id": "node_164",
+            "parent": "node_112",
+            "name": "Antoine O. Bastien",
+            "dates": "11 juil. 1857 – 5 déc. 1931 (74 ans)",
+            "role": "Agent du Département des affaires des sauvages d'Ottawa",
+            "spouses": [
+                  "m. 11 juin 1888 Éléonore St-Amand (1858–1938)"
+            ]
+      },
+      {
+            "id": "node_165",
+            "parent": "node_164",
+            "name": "Antoine Oscar Bastien",
+            "dates": "1894 – 1991 (97 ans)",
+            "role": "Carrière radiophonique (1920–1942)",
+            "spouses": [
+                  "m. Clémence Hoff Atsit Satsi"
+            ]
+      },
+      {
+            "id": "node_166",
+            "parent": "node_164",
+            "name": "Louis-Philippe Bastien",
+            "dates": "inhumé en août 1896"
+      },
+      {
+            "id": "node_167",
+            "parent": "node_164",
+            "name": "Loubier Bastien",
+            "dates": "né vers 1897"
+      },
+      {
+            "id": "node_168",
+            "parent": "node_112",
+            "name": "Narcisse Sébastien",
+            "dates": "23 juil. 1859 – 20 janv. 1933 (73 ans)",
+            "spouses": [
+                  "m. Georgiana Aubin (1865–1940)"
+            ]
+      },
+      {
+            "id": "node_169",
+            "parent": "node_168",
+            "name": "Delphis Bastien",
+            "dates": "né le 5 nov. 1879",
+            "spouses": [
+                  "m. Jane Théberge"
+            ]
+      },
+      {
+            "id": "node_170",
+            "parent": "node_169",
+            "name": "Omer Bastien",
+            "dates": "né en 1902"
+      },
+      {
+            "id": "node_171",
+            "parent": "node_169",
+            "name": "George Bastien",
+            "dates": "né en 1907"
+      },
+      {
+            "id": "node_172",
+            "parent": "node_110",
+            "name": "Rémi Sébastien",
+            "dates": "né le 3 fév. 1825"
+      },
+      {
+            "id": "node_173",
+            "parent": "node_110",
+            "name": "Julie Sébastien",
+            "dates": "née le 12 mars 1829",
+            "spouses": [
+                  "m. 28 août 1849 Honoré Sioui (1828–1875)"
+            ]
+      },
+      {
+            "id": "node_174",
+            "parent": "node_173",
+            "name": "Maurice Sioui",
+            "dates": "né en 1850",
+            "spouses": [
+                  "m. 1882 Émérence Sioui",
+                  "m. Eliza Vincent"
+            ]
+      },
+      {
+            "id": "node_175",
+            "parent": "node_173",
+            "name": "Elmire Sioui",
+            "dates": "1854 – 1924 (70 ans)",
+            "spouses": [
+                  "m. 1880 Alexandre St-Amand"
+            ]
+      },
+      {
+            "id": "node_176",
+            "parent": "node_173",
+            "name": "Marie Rose Sioui",
+            "dates": "1856 – 1857 (1 an)"
+      },
+      {
+            "id": "node_177",
+            "parent": "node_173",
+            "name": "Victoire Sioui",
+            "dates": ""
+      },
+      {
+            "id": "node_178",
+            "parent": "node_173",
+            "name": "Maxime Sioui",
+            "dates": "1862 – 1944 (82 ans)",
+            "spouses": [
+                  "m. Georgiana Picard"
+            ]
+      },
+      {
+            "id": "node_179",
+            "parent": "node_178",
+            "name": "Marie Anne Sioui",
+            "dates": "1899 – 1984 (85 ans)",
+            "spouses": [
+                  "m. Philippe Vincent"
+            ]
+      },
+      {
+            "id": "node_180",
+            "parent": "node_173",
+            "name": "Alphonse Sioui",
+            "dates": "1872 – 1922 (50 ans)",
+            "spouses": [
+                  "m. Marie Denise Audet"
+            ]
+      },
+      {
+            "id": "node_181",
+            "parent": "node_180",
+            "name": "Gérard Sioui",
+            "dates": "né en 1907"
+      },
+      {
+            "id": "node_182",
+            "parent": "node_110",
+            "name": "Hermine Sébastien",
+            "dates": "née le 26 janv. 1832",
+            "spouses": [
+                  "m. 7 août 1854 Moïse Picard (né ca 1820)"
+            ]
+      },
+      {
+            "id": "node_183",
+            "parent": "node_182",
+            "name": "François-Xavier-Usuric Picard",
+            "dates": "1857 – 1915 (58 ans)",
+            "spouses": [
+                  "m. 1883 Marie Louise Verret"
+            ]
+      },
+      {
+            "id": "node_184",
+            "parent": "node_183",
+            "name": "Clémentine Picard",
+            "dates": "1887 – 1960 (73 ans)",
+            "spouses": [
+                  "m. 1907 Ovila Gros-Louis",
+                  "m. 1941 Jean Robert Legouffe"
+            ]
+      },
+      {
+            "id": "node_186",
+            "parent": "node_183",
+            "name": "Ernest Picard",
+            "dates": "1894 – 1979 (85 ans)"
+      },
+      {
+            "id": "node_187",
+            "parent": "node_182",
+            "name": "Wilfrid Picard",
+            "dates": "1861 – 1915 (54 ans)",
+            "spouses": [
+                  "m. 1890 Sara Picard"
+            ]
+      },
+      {
+            "id": "node_188",
+            "parent": "node_187",
+            "name": "Albert Picard",
+            "dates": "né en 1892"
+      },
+      {
+            "id": "node_189",
+            "parent": "node_187",
+            "name": "Demerise Picard",
+            "dates": "née en 1902"
+      },
+      {
+            "id": "node_190",
+            "parent": "node_182",
+            "name": "Prosper Picard",
+            "dates": "1865 – 1889 (24 ans)"
+      },
+      {
+            "id": "node_191",
+            "parent": "node_110",
+            "name": "Stanislas Sébastien",
+            "dates": "10 janv. 1835 – 22 août 1857 (22 ans)",
+            "spouses": [
+                  "m. 2 sept. 1856 Marcelline Sioui (née 29 juin 1835)"
+            ]
+      },
+      {
+            "id": "node_192",
+            "parent": "node_191",
+            "name": "Marie Félicité Sébastien (« Mémère Couture »)",
+            "dates": "née le 17 oct. 1857",
+            "spouses": [
+                  "m. 20 juin 1882 Charles Couture"
+            ],
+            "note": "Appelée affectueusement « Mémère Couture » dans la famille (selon les souvenirs de Heather Bastien); malentendante, elle utilisait un cornet acoustique et rendait souvent visite à la famille à Lorette."
+      }
+];
+
+    let chart, dataTable, currentZoom = 1;
+    const personMap = new Map(PERSONS.map(p => [p.id, p]));
+
+    google.charts.load('current', { packages: ['orgchart'] });
+    google.charts.setOnLoadCallback(initChart);
+
+    function buildNodeHtml(p, isMatch = false) {
+      const hasNote = Boolean(p.note);
+      const isChief = p.role && (p.role.includes('Chef') || p.role.includes('Bâtonnier'));
+      let html = `<div class="node-card">`;
+      if (hasNote) {
+        html += `<span class="node-badge-note" title="Note biographique disponible">Note</span>`;
+      }
+      html += `<span class="node-name">${p.name}</span>`;
+      if (p.dates) {
+        html += `<span class="node-dates">${p.dates}</span>`;
+      }
+      if (p.role) {
+        html += `<span class="node-role">${p.role}</span>`;
+      }
+      if (p.spouses && p.spouses.length) {
+        html += `<div class="node-spouse">${p.spouses.join('<br>')}</div>`;
+      }
+      html += `</div>`;
+      return html;
+    }
+
+    function initChart(filterQuery = '') {
+      dataTable = new google.visualization.DataTable();
+      dataTable.addColumn('string', 'Name');
+      dataTable.addColumn('string', 'Manager');
+      dataTable.addColumn('string', 'ToolTip');
+
+      const q = filterQuery.trim().toLowerCase();
+      let matchCount = 0;
+
+      const rows = PERSONS.map(p => {
+        const searchable = [p.name, p.dates, p.birth, p.death, p.role, p.note, ...(p.spouses || [])]
+          .filter(Boolean).join(' ').toLowerCase();
+        const isMatch = q.length > 0 && searchable.includes(q);
+        if (isMatch) matchCount++;
+
+        return [
+          { v: p.id, f: buildNodeHtml(p, isMatch) },
+          p.parent,
+          p.role || p.dates || p.name
+        ];
+      });
+
+      dataTable.addRows(rows);
+
+      chart = new google.visualization.OrgChart(document.getElementById('chart_div'));
+      google.visualization.events.addListener(chart, 'select', () => {
+        const sel = chart.getSelection();
+        if (sel && sel.length > 0) {
+          const id = dataTable.getValue(sel[0].row, 0);
+          showPersonDetails(id);
+        }
+      });
+
+      chart.draw(dataTable, {
+        allowHtml: true,
+        allowCollapse: true,
+        size: 'medium'
+      });
+
+      // Appliquer les styles de surbrillance / chef après rendu
+      const nodes = document.querySelectorAll('.google-visualization-orgchart-node');
+      nodes.forEach((el, idx) => {
+        const p = PERSONS[idx];
+        if (!p) return;
+        const searchable = [p.name, p.dates, p.birth, p.death, p.role, p.note, ...(p.spouses || [])]
+          .filter(Boolean).join(' ').toLowerCase();
+        if (q.length > 0 && searchable.includes(q)) {
+          el.classList.add('node-highlight');
+        } else if (p.role && (p.role.includes('Chef') || p.role.includes('Bâtonnier'))) {
+          el.style.background = '#fffdf5';
+          el.style.borderColor = '#b68b40';
+        }
+      });
+
+      const statusEl = document.getElementById('searchStatus');
+      statusEl.textContent = q
+        ? `${matchCount} résultat(s) trouvé(s) pour « ${filterQuery} »`
+        : '213 descendants répertoriés sur 11 générations';
+    }
+
+    function showPersonDetails(id) {
+      const p = personMap.get(id);
+      if (!p) return;
+
+      const panel = document.getElementById('detail-panel');
+      panel.classList.remove('collapsed');
+
+      document.getElementById('panelTitle').textContent = p.name;
+      const parentObj = p.parent ? personMap.get(p.parent) : null;
+      const children = PERSONS.filter(c => c.parent === p.id);
+
+      let html = `<div class="meta-group">`;
+      if (p.dates) html += `<div class="meta-row"><span class="meta-label">Repères chronologiques</span>${p.dates}</div>`;
+      if (p.birth) html += `<div class="meta-row"><span class="meta-label">Lieu de naissance</span>${p.birth}</div>`;
+      if (p.death) html += `<div class="meta-row"><span class="meta-label">Décès / Inhumation</span>${p.death}</div>`;
+      if (p.role) html += `<div class="meta-row"><span class="meta-label">Titre / Fonction</span><strong>${p.role}</strong></div>`;
+      if (p.spouses && p.spouses.length) {
+        html += `<div class="meta-row"><span class="meta-label">Union(s)</span>${p.spouses.join('<br>')}</div>`;
+      }
+      if (parentObj) {
+        html += `<div class="meta-row"><span class="meta-label">Ascendant direct</span><a href="#" onclick="focusNode('${parentObj.id}'); return false;">${parentObj.name}</a></div>`;
+      }
+      if (children.length) {
+        html += `<div class="meta-row"><span class="meta-label">Enfants répertoriés (${children.length})</span>` +
+          children.map(c => `<a href="#" onclick="focusNode('${c.id}'); return false;">${c.name}</a>`).join(', ') +
+          `</div>`;
+      }
+      html += `</div>`;
+
+      if (p.note) {
+        html += `<div class="hist-note"><h4>Note historique &amp; archivistique</h4><p style="margin:0;">${p.note}</p></div>`;
+      } else {
+        html += `<p style="color:var(--text-muted); font-size:0.84rem;">Aucune note biographique complémentaire enregistrée pour cette fiche.</p>`;
+      }
+
+      document.getElementById('panelBody').innerHTML = html;
+    }
+
+    function focusNode(id) {
+      const idx = PERSONS.findIndex(p => p.id === id);
+      if (idx >= 0 && chart) {
+        chart.setSelection([{ row: idx, column: null }]);
+        showPersonDetails(id);
+      }
+    }
+
+    function renderListView(filterQuery = '') {
+      const q = filterQuery.trim().toLowerCase();
+      const container = document.getElementById('listContainer');
+      const filtered = PERSONS.filter(p => {
+        if (!q) return true;
+        const text = [p.name, p.dates, p.birth, p.death, p.role, p.note, ...(p.spouses || [])]
+          .filter(Boolean).join(' ').toLowerCase();
+        return text.includes(q);
+      });
+
+      container.innerHTML = `
+        <h2 style="margin-top:0; color:var(--bg-header);">Répertoire biographique (${filtered.length} fiches)</h2>
+        ${filtered.map(p => `
+          <div class="person-list-item" onclick="showPersonDetails('${p.id}')">
+            <div style="font-weight:700; color:#102a43;">${p.name} <span style="font-weight:400; color:#52606d; font-size:0.86rem;">(${p.dates || 'dates n.d.'})</span></div>
+            ${p.role ? `<div style="color:#92400e; font-size:0.82rem; font-weight:600;">${p.role}</div>` : ''}
+            ${p.spouses ? `<div style="color:#9b2c2c; font-size:0.84rem; font-style:italic;">${p.spouses.join(' · ')}</div>` : ''}
+            ${p.note ? `<div style="margin-top:4px; font-size:0.85rem; color:#334e68;">${p.note}</div>` : ''}
+          </div>
+        `).join('')}
+      `;
+    }
+
+    // Contrôles de zoom
+    const zoomWrapper = document.getElementById('chart-zoom-wrapper');
+    function applyZoom() {
+      zoomWrapper.style.transform = `scale(${currentZoom})`;
+      document.getElementById('btnZoomReset').textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    document.getElementById('btnZoomIn').addEventListener('click', () => {
+      currentZoom = Math.min(1.6, +(currentZoom + 0.1).toFixed(2));
+      applyZoom();
+    });
+    document.getElementById('btnZoomOut').addEventListener('click', () => {
+      currentZoom = Math.max(0.4, +(currentZoom - 0.1).toFixed(2));
+      applyZoom();
+    });
+    document.getElementById('btnZoomReset').addEventListener('click', () => {
+      currentZoom = 1;
+      applyZoom();
+    });
+
+    // Recherche en direct
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      const val = e.target.value;
+      initChart(val);
+      renderListView(val);
+    });
+
+    // Bascule Arbre / Liste
+    document.getElementById('btnViewTree').addEventListener('click', (e) => {
+      document.getElementById('chart-viewport').style.display = 'block';
+      document.getElementById('list-view').style.display = 'none';
+      e.target.classList.add('active');
+      document.getElementById('btnViewList').classList.remove('active');
+    });
+
+    document.getElementById('btnViewList').addEventListener('click', (e) => {
+      document.getElementById('chart-viewport').style.display = 'none';
+      document.getElementById('list-view').style.display = 'block';
+      renderListView(document.getElementById('searchInput').value);
+      e.target.classList.add('active');
+      document.getElementById('btnViewTree').classList.remove('active');
+    });
+
+    // Panneau latéral
+    document.getElementById('btnClosePanel').addEventListener('click', () => {
+      document.getElementById('detail-panel').classList.add('collapsed');
+    });
+    document.getElementById('btnTogglePanel').addEventListener('click', () => {
+      document.getElementById('detail-panel').classList.toggle('collapsed');
+    });
+
+    // Défilement par glisser-déposer (drag-to-pan) sur l'arbre
+    const viewport = document.getElementById('chart-viewport');
+    let isDown = false, startX, startY, scrollLeft, scrollTop;
+    viewport.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.google-visualization-orgchart-node')) return;
+      isDown = true;
+      startX = e.pageX - viewport.offsetLeft;
+      startY = e.pageY - viewport.offsetTop;
+      scrollLeft = viewport.scrollLeft;
+      scrollTop = viewport.scrollTop;
+    });
+    viewport.addEventListener('mouseleave', () => { isDown = false; });
+    viewport.addEventListener('mouseup', () => { isDown = false; });
+    viewport.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - viewport.offsetLeft;
+      const y = e.pageY - viewport.offsetTop;
+      viewport.scrollLeft = scrollLeft - (x - startX);
+      viewport.scrollTop = scrollTop - (y - startY);
+    });
+  </script>
+</body>
+</html>
